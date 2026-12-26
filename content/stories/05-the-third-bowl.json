@@ -2,48 +2,132 @@
   "id": "the-third-bowl",
   "order": 5,
   "theme": "kindness",
-  "title": { "ar": "الطَّبَق الثَّالِث", "en": "The Third Bowl" },
+  "title": {
+    "ar": "الطَّبَق الثَّالِث",
+    "en": "The Third Bowl"
+  },
   "paragraphs": [
     {
       "ar": "عَلَى [[table|مَائِدَة]] هُدَى ثَلَاثَة أَطْبَاق مِنَ [[soup|الحَسَاء]] السَّاخِن، وَفِي البَيْت شَخْصَان فَقَط! رَائِحَة الحَسَاء جَمِيلَة، وَهُدَى وَزَوْجُهَا يَنْتَظِرَان المَغْرِب. لِمَاذَا؟",
-      "en": "On Huda's table there are three bowls of hot soup, and there are only two people in the house! The soup smells lovely, and Huda and her husband are waiting for sunset. Why?"
+      "en": "On Huda's table there are three bowls of hot soup, and there are only two people in the house! The soup smells lovely, and Huda and her husband are waiting for sunset. Why?",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "hot", "and in", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["On Huda's table there are three bowls of hot soup, and there are only two people in the house!", "The soup smells lovely, and Huda and her husband are waiting for sunset.", "Why?"]
     },
     {
       "ar": "قَبْل أَذَان المَغْرِب، حَمَلَتْ هُدَى [[dish|الطَّبَق]] الثَّالِث وَ[[knock|طَرَقَتْ]] بَاب جَارَتِهَا الجَدِيدَة. لَمْ يَفْتَحْ أَحَد. كَانَ الشَّارِع هَادِئًا. جَلَسَتْ هُدَى عَلَى السُّلَّم وَانْتَظَرَتْ بِ[[patience|صَبْر]]، وَالطَّبَق سَاخِن بَيْن يَدَيْهَا.",
-      "en": "Before the sunset call to prayer, Huda carried the third bowl and knocked on the door of her new neighbor. No one opened. The street was quiet. Huda sat on the stairs and waited patiently, the warm bowl between her hands."
+      "en": "Before the sunset call to prayer, Huda carried the third bowl and knocked on the door of her new neighbor. No one opened. The street was quiet. Huda sat on the stairs and waited patiently, the warm bowl between her hands.",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "anyone", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "warm", "~", "~"],
+      "sentencesEn": ["Before the sunset call to prayer, Huda carried the third bowl and knocked on the door of her new neighbor.", "No one opened.", "The street was quiet.", "Huda sat on the stairs and waited patiently, the warm bowl between her hands."]
     },
     {
       "ar": "بَعْد عَشْر دَقَائِق، فُتِحَ البَاب. نَظَرَتِ الجَارَة إِلَى الطَّبَق بِدَهْشَة. كَانَتِ الجَارَة مُتْعَبَة، وَفِي يَدِهَا طِفْل نَائِم، وَعَلَى وَجْهِهَا تَعَب كَبِير. قَالَتْ: «سَامِحِينِي، كُنْتُ فِي العَمَل حَتَّى المَغْرِب، وَلَيْسَ عِنْدِي طَعَام.»",
-      "en": "After ten minutes, the door opened. The neighbor looked at the bowl in surprise. She was tired, a sleeping child in her arms, and great tiredness on her face. She said: \"Forgive me, I was at work until sunset, and I have no food.\""
+      "en": "After ten minutes, the door opened. The neighbor looked at the bowl in surprise. She was tired, a sleeping child in her arms, and great tiredness on her face. She said: \"Forgive me, I was at work until sunset, and I have no food.\"",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "in surprise", "~", "~", "~", "and in", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "at", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["After ten minutes, the door opened.", "The neighbor looked at the bowl in surprise.", "She was tired, a sleeping child in her arms, and great tiredness on her face.", "She said: \"Forgive me, I was at work until sunset, and I have no food.\""]
     },
     {
       "ar": "ابْتَسَمَتْ هُدَى وَقَالَتْ: «لِهَذَا وَضَعْتُ الطَّبَق الثَّالِث. كَانَتْ أُمِّي تَقُول: عَلَى كُلّ مَائِدَة مَكَان لِضَيْف لَا نَعْرِفُه.» فِي تِلْك اللَّيْلَة، أَكَلَتِ الجَارَة مَعَ العَائِلَة، وَضَحِكَتَا كَثِيرًا.",
-      "en": "Huda smiled and said: \"That is why I put out the third bowl. My mother used to say: at every table there is a place for a guest we do not know.\" That night, the neighbor ate with the family, and the two women laughed a lot."
+      "en": "Huda smiled and said: \"That is why I put out the third bowl. My mother used to say: at every table there is a place for a guest we do not know.\" That night, the neighbor ate with the family, and the two women laughed a lot.",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "used to", "~", "~", "~", "~", "table", "~", "~", "not", "~", "on", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["Huda smiled and said: \"That is why I put out the third bowl.", "My mother used to say: at every table there is a place for a guest we do not know.\"", "That night, the neighbor ate with the family, and the two women laughed a lot."]
     }
   ],
   "vocab": [
-    { "id": "table", "ar": "مَائِدَة", "en": "dining table", "exampleAr": "المَائِدَة كَبِيرَة.", "exampleEn": "The dining table is big." },
-    { "id": "soup", "ar": "حَسَاء", "en": "soup", "exampleAr": "الحَسَاء سَاخِن وَلَذِيذ.", "exampleEn": "The soup is hot and delicious." },
-    { "id": "dish", "ar": "طَبَق", "en": "dish / bowl", "exampleAr": "الطَّبَق عَلَى الطَّاوِلَة.", "exampleEn": "The dish is on the table." },
-    { "id": "knock", "ar": "طَرَقَ", "en": "knocked", "exampleAr": "طَرَقَ الوَلَد البَاب.", "exampleEn": "The boy knocked on the door." },
-    { "id": "patience", "ar": "صَبْر", "en": "patience", "exampleAr": "تَعَلَّمْتُ القِرَاءَة بِصَبْر.", "exampleEn": "I learned reading with patience." }
+    {
+      "id": "table",
+      "ar": "مَائِدَة",
+      "en": "dining table",
+      "exampleAr": "المَائِدَة كَبِيرَة.",
+      "exampleEn": "The dining table is big."
+    },
+    {
+      "id": "soup",
+      "ar": "حَسَاء",
+      "en": "soup",
+      "exampleAr": "الحَسَاء سَاخِن وَلَذِيذ.",
+      "exampleEn": "The soup is hot and delicious."
+    },
+    {
+      "id": "dish",
+      "ar": "طَبَق",
+      "en": "dish / bowl",
+      "exampleAr": "الطَّبَق عَلَى الطَّاوِلَة.",
+      "exampleEn": "The dish is on the table."
+    },
+    {
+      "id": "knock",
+      "ar": "طَرَقَ",
+      "en": "knocked",
+      "exampleAr": "طَرَقَ الوَلَد البَاب.",
+      "exampleEn": "The boy knocked on the door."
+    },
+    {
+      "id": "patience",
+      "ar": "صَبْر",
+      "en": "patience",
+      "exampleAr": "تَعَلَّمْتُ القِرَاءَة بِصَبْر.",
+      "exampleEn": "I learned reading with patience."
+    }
+  ],
+  "vocabQuiz": [
+    {
+      "id": "q-table",
+      "vocabId": "table",
+      "type": "meaning",
+      "correct": "dining table",
+      "distractors": ["kitchen shelf", "school desk", "garden bench"]
+    },
+    {
+      "id": "q-soup",
+      "vocabId": "soup",
+      "type": "meaning",
+      "correct": "soup",
+      "distractors": ["salad", "rice", "tea"]
+    },
+    {
+      "id": "q-knock",
+      "vocabId": "knock",
+      "type": "meaning",
+      "correct": "knocked on",
+      "distractors": ["pushed", "locked", "painted"]
+    },
+    {
+      "id": "q-dish",
+      "vocabId": "dish",
+      "type": "usage",
+      "distractors": ["The cup is on the table.", "The key is on the table.", "The phone is on the table."]
+    },
+    {
+      "id": "q-patience",
+      "vocabId": "patience",
+      "type": "usage",
+      "distractors": ["I learned reading with a teacher.", "I learned reading with a pen.", "I learned reading with a friend."]
+    }
   ],
   "comprehension": [
     {
       "id": "why-stairs",
       "promptAr": "مَاذَا فَعَلَتْ هُدَى عَلَى السُّلَّم؟",
       "promptEn": "What did Huda do on the stairs?",
-      "options": ["جَلَسَتْ وَانْتَظَرَتْ", "نَامَتْ", "أَكَلَتِ الحَسَاء"],
-      "answerIndex": 0,
+      "correct": "جَلَسَتْ وَانْتَظَرَتْ بِصَبْر",
+      "distractors": ["جَلَسَتْ وَأَكَلَتْ بِسُرْعَة", "رَجَعَتْ إِلَى بَيْتِهَا غَاضِبَة", "نَادَتْ جَارَتَهَا بِصَوْت عَالٍ"],
       "evidence": "جَلَسَتْ هُدَى عَلَى السُّلَّم وَانْتَظَرَتْ"
     },
     {
       "id": "mother-said",
       "promptAr": "مَاذَا كَانَتْ تَقُول أُمّ هُدَى؟",
       "promptEn": "What did Huda's mother used to say?",
-      "options": ["عَلَى كُلّ مَائِدَة مَكَان لِضَيْف", "لَا تَفْتَحِي البَاب", "الحَسَاء أَحْسَن طَعَام"],
-      "answerIndex": 0,
+      "correct": "عَلَى كُلّ مَائِدَة مَكَان لِضَيْف",
+      "distractors": ["عَلَى كُلّ مَائِدَة خُبْز سَاخِن", "لَا تَفْتَحِي البَاب لِلْغُرَبَاء", "الحَسَاء أَحْسَن طَعَام فِي الشِّتَاء"],
       "evidence": "عَلَى كُلّ مَائِدَة مَكَان لِضَيْف لَا نَعْرِفُه"
+    },
+    {
+      "id": "in-hand",
+      "promptAr": "مَاذَا كَانَ فِي يَد الجَارَة؟",
+      "promptEn": "What was in the neighbor's arms?",
+      "correct": "طِفْل نَائِم",
+      "distractors": ["طَبَق فَارِغ", "هَاتِف قَدِيم", "كِيس خُبْز"],
+      "evidence": "فِي يَدِهَا طِفْل نَائِم"
     }
   ],
   "exercises": {

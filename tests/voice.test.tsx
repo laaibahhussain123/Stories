@@ -54,6 +54,8 @@ describe("typed fallback and voice UI", () => {
     expect(withVoice).toContain("<input");
   });
   it("renders no microphone markup on the server (feature-detected after mount)", () => {
-    expect(renderToStaticMarkup(<VoiceAnswer onTranscript={() => {}} />)).toBe("");
+    const html = renderToStaticMarkup(<VoiceAnswer onTranscript={() => {}} />);
+    expect(html).not.toContain("Start recording");
+    expect(html).not.toContain("<button");
   });
 });

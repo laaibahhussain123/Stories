@@ -1,18 +1,17 @@
 /**
  * Single source of truth for timezone, release and reminder rules.
  *
- * To move from one fixed India-time reminder to "each reader's local 7 p.m." later:
- * store a `timezone` per push subscription and change only `reminderRule()` plus the cron
- * cadence (hourly instead of daily). Nothing else needs to know about the clock.
+ * Story releases always follow India time (midnight Asia/Kolkata). Reminders are per device: each
+ * subscription stores its own local time (30-minute steps) and IANA timezone, and one shared scheduler
+ * (every 30 minutes) sends to whoever is due. See supabase/migrations/20261226000000_*.sql.
  */
 export const SCHEDULE = {
   /** Timezone that defines "a calendar day" for story releases. */
   releaseTimeZone: "Asia/Kolkata",
-  /** Fixed launch reminder: 19:00 in `reminderTimeZone`. */
-  reminderHour: 19,
-  reminderTimeZone: "Asia/Kolkata",
-  /** 19:00 IST == 13:30 UTC (IST is UTC+5:30, no DST). Used in docs and the Supabase Cron SQL. */
-  reminderCronUtc: "30 13 * * *",
+  /** The scheduler runs at :00 and :30 of every hour (UTC), matching the 30-minute reminder steps. */
+  reminderCron: "0,30 * * * *",
+  /** A due reminder missed by the scheduler is still sent for this long, then dropped for the day. */
+  graceMinutes: 180,
   /** Max subscriptions handled per batch and per call-time budget. */
   sendBatchSize: 100,
   sendConcurrency: 10,
@@ -21,11 +20,6 @@ export const SCHEDULE = {
   /** Minimum gap between "send me a test reminder" taps for one subscription. */
   testCooldownMs: 30_000,
 } as const;
-
-/** Which timezone's 7 p.m. applies to a subscription. Today: everyone gets India time. */
-export function reminderRule(_subscription?: { timezone?: string | null }) {
-  return { timeZone: SCHEDULE.reminderTimeZone, hour: SCHEDULE.reminderHour };
-}
 
 const YMD = /^\d{4}-\d{2}-\d{2}$/;
 

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { normalizeArabic, matchAnswer, countWords } from "@/lib/arabic";
 import { parseMarkup, stripMarkup } from "@/lib/markup";
-import { buildVocabQuiz, shuffledComprehension, analyzeOpenAnswer } from "@/lib/quiz";
+import { buildVocabQuestions, buildCompQuestions, analyzeOpenAnswer } from "@/lib/quiz";
 import { loadStoriesFromDir } from "@/lib/content";
 
 const accepted = ["السَّيِّد كَمَال", "كَمَال", "اسْمُهُ كَمَال"];
@@ -36,22 +36,22 @@ describe("quiz building and scoring data", () => {
   it("loads valid content", () => expect(errors).toEqual([]));
   it("every vocab question has exactly one correct option, in a stable order", () => {
     for (const s of stories) {
-      const a = buildVocabQuiz(s);
-      const b = buildVocabQuiz(s);
-      expect(a).toEqual(b);
+      const a = buildVocabQuestions(s);
+      expect(a).toEqual(buildVocabQuestions(s));
+      expect(a).toHaveLength(5);
       for (const q of a) {
+        const src = s.vocabQuiz.find((x) => x.id === q.id)!;
         const word = s.vocab.find((v) => v.id === q.vocabId)!;
-        expect(q.options[q.answerIndex]).toBe(word.en);
-        expect(new Set(q.options).size).toBe(q.options.length);
-        expect(q.options.length).toBe(4);
+        expect(q.options[q.answerIndex]).toBe(src.correct ?? word.exampleEn);
+        expect(new Set(q.options).size).toBe(4);
       }
     }
   });
-  it("comprehension shuffle keeps the right answer pointing at the same text", () => {
+  it("comprehension answers keep pointing at the authored correct text", () => {
     for (const s of stories) {
-      shuffledComprehension(s).forEach((q, i) => {
-        const orig = s.comprehension[i];
-        expect(q.options[q.answerIndex]).toBe(orig.options[orig.answerIndex]);
+      buildCompQuestions(s).forEach((q, i) => {
+        expect(q.options[q.answerIndex]).toBe(s.comprehension[i].correct);
+        expect(q.options).toHaveLength(4);
       });
     }
   });

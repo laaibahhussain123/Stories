@@ -1,22 +1,31 @@
 import { SCHEDULE, RETRY_AFTER_MS } from "./config";
 import { getScheduleState } from "./schedule";
 
-export type SubRow = { id: string; endpoint: string; p256dh: string; auth: string };
+export type SubRow = {
+  id: string;
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  /** The device's LOCAL date for this reminder. One delivery per device per local date. */
+  runDate: string;
+};
 export type SendOutcome = { outcome: "sent" | "failed" | "expired"; error?: string };
 export type NotificationPayload = { title: string; body: string; url: string; tag: string };
 
 /** Storage the sender needs. The Supabase version lives in push-store.ts; tests use an in-memory one. */
 export interface PushStore {
   /**
-   * Atomically claims up to `limit` active subscriptions that have not been delivered to for `runDate`
-   * (plus failed ones that are due a retry) and marks them pending. Two callers never get the same row.
+   * Atomically claims up to `limit` devices that are due at `now` (their own local time has reached their
+   * reminder time) and have not yet been delivered to for their local date, plus failed ones due a retry.
+   * Two callers never get the same row.
    */
-  claimBatch(runDate: string, limit: number, maxAttempts: number): Promise<SubRow[]>;
-  record(runDate: string, sub: SubRow, result: SendOutcome): Promise<void>;
-  countRemaining(runDate: string, maxAttempts: number): Promise<number>;
+  claimBatch(now: Date, limit: number, maxAttempts: number): Promise<SubRow[]>;
+  record(sub: SubRow, result: SendOutcome): Promise<void>;
+  /** Devices that are due now but not finished yet (to be picked up by the next run). */
+  countRemaining(now: Date, maxAttempts: number): Promise<number>;
 }
 
-export type Sender = (sub: SubRow, payload: NotificationPayload, opts: { topic: string; ttlSeconds: number }) => Promise<SendOutcome>;
+export type Sender = (sub: Pick<SubRow, "id" | "endpoint" | "p256dh" | "auth">, payload: NotificationPayload, opts: { topic: string; ttlSeconds: number }) => Promise<SendOutcome>;
 
 export type StoryHead = { order: number; titleAr: string };
 
@@ -77,12 +86,13 @@ export async function runDailyReminders(args: {
   }
 
   const story = args.stories[state.todayOrder - 1];
+  // Every device is told about the story that is current right now (India-time day), whatever its own clock says.
   const payload = buildDailyPayload(story, state.today);
   const opts = { topic: `daily-${state.today}`, ttlSeconds: 6 * 3600 };
   const started = clock();
 
   while (clock() - started < budget) {
-    const batch = await store.claimBatch(state.today, batchSize, SCHEDULE.maxSendAttempts);
+    const batch = await store.claimBatch(args.now, batchSize, SCHEDULE.maxSendAttempts);
     if (batch.length === 0) break;
     summary.claimed += batch.length;
 
@@ -96,15 +106,15 @@ export async function runDailyReminders(args: {
           } catch (e) {
             result = { outcome: "failed", error: String((e as Error)?.message ?? e).slice(0, 200) };
           }
-          await store.record(state.today, sub, result);
+          await store.record(sub, result);
           summary[result.outcome === "sent" ? "sent" : result.outcome === "expired" ? "expired" : "failed"]++;
         }),
       );
     }
   }
 
-  summary.remaining = await store.countRemaining(state.today, SCHEDULE.maxSendAttempts);
-  // Rows that failed recently are "remaining" but not due yet; they are picked up by the next call.
+  summary.remaining = await store.countRemaining(args.now, SCHEDULE.maxSendAttempts);
+  // Devices that failed recently are "remaining" but not due yet; the next 30-minute run picks them up.
   summary.status = summary.remaining > 0 ? "partial" : "complete";
   return summary;
 }

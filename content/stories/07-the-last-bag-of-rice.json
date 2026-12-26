@@ -2,48 +2,132 @@
   "id": "the-last-bag-of-rice",
   "order": 7,
   "theme": "choice",
-  "title": { "ar": "آخِر كِيس أَرُزّ", "en": "The Last Bag of Rice" },
+  "title": {
+    "ar": "آخِر كِيس أَرُزّ",
+    "en": "The Last Bag of Rice"
+  },
   "paragraphs": [
     {
       "ar": "فِي مَتْجَر زِيَاد، بَقِيَ [[bag|كِيس]] وَاحِد فَقَط مِنَ [[rice|الأَرُزّ]]. فِي ذَلِكَ اليَوْم، لَمْ يَجِد النَّاس أَرُزًّا فِي أَيّ مَتْجَر آخَر.",
-      "en": "In Ziad's shop, only one bag of rice was left. That day, people could not find rice in any other shop."
+      "en": "In Ziad's shop, only one bag of rice was left. That day, people could not find rice in any other shop.",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "on", "~", "~", "~", "~", "the people", "~", "~", "~", "shop", "~"],
+      "sentencesEn": ["In Ziad's shop, only one bag of rice was left.", "That day, people could not find rice in any other shop."]
     },
     {
       "ar": "دَخَلَتِ امْرَأَة وَمَعَهَا طِفْلَان وَقَالَتْ بِصَوْت هَادِئ: «أُرِيد الكِيس الأَخِير، مِنْ فَضْلِك.» ثُمَّ دَخَلَ رَجُل غَنِيّ بِسُرْعَة وَقَالَ: «سَأَدْفَع [[double|ضِعْف]] [[price|الثَّمَن]]!»",
-      "en": "A woman came in with two children and said in a quiet voice: \"I would like the last bag, please.\" Then a rich man rushed in and said: \"I will pay double the price!\""
+      "en": "A woman came in with two children and said in a quiet voice: \"I would like the last bag, please.\" Then a rich man rushed in and said: \"I will pay double the price!\"",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "please (lit. from)", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["A woman came in with two children and said in a quiet voice: \"I would like the last bag, please.\"", "Then a rich man rushed in and said: \"I will pay double the price!\""]
     },
     {
       "ar": "فَكَّرَ زِيَاد لَحْظَة. المَال كَثِير، لَكِنَّ المَرْأَة جَاءَتْ أَوَّلًا. قَالَ: «آسِف يَا سَيِّدِي، الأَوَّل يَأْخُذ أَوَّلًا.» وَأَعْطَى الكِيس لِلْمَرْأَة. غَضِبَ الرَّجُل وَخَرَجَ وَأَغْلَقَ البَاب بِقُوَّة.",
-      "en": "Ziad thought for a moment. The money was a lot, but the woman had come first. He said: \"Sorry, sir, first come, first served.\" And he gave the bag to the woman. The man got angry, went out and slammed the door."
+      "en": "Ziad thought for a moment. The money was a lot, but the woman had come first. He said: \"Sorry, sir, first come, first served.\" And he gave the bag to the woman. The man got angry, went out and slammed the door.",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["Ziad thought for a moment.", "The money was a lot, but the woman had come first.", "He said: \"Sorry, sir, first come, first served.\"", "And he gave the bag to the woman.", "The man got angry, went out and slammed the door."]
     },
     {
       "ar": "بَعْد سَاعَة، رَجَعَ الرَّجُل بِوَجْه هَادِئ وَقَالَ: «كُنْتُ أَشْتَرِي الأَرُزّ لِمَطْبَخ الحَيّ، نُطْعِم فِيهِ العَائِلَات كُلَّ جُمُعَة. أَنْتَ [[fair|عَادِل]]، وَأُرِيد أَنْ أَشْتَرِي مِنْ مَتْجَرِك كُلَّ أُسْبُوع.» اِتَّصَلَ زِيَاد بِالمُورِّد فِي تِلْك اللَّيْلَة، وَجَاءَ الأَرُزّ فِي الصَّبَاح.",
-      "en": "An hour later, the man came back with a calm face and said: \"I was buying the rice for the neighborhood kitchen, where we feed families every Friday. You are fair, and I want to buy from your shop every week.\" Ziad called the supplier that night, and the rice came in the morning."
+      "en": "An hour later, the man came back with a calm face and said: \"I was buying the rice for the neighborhood kitchen, where we feed families every Friday. You are fair, and I want to buy from your shop every week.\" Ziad called the supplier that night, and the rice came in the morning.",
+      "gloss": ["~", "~", "~", "~", "~", "calm", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "you are", "~", "~", "~", "buy", "~", "~", "~", "~", "~", "~", "~", "on", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["An hour later, the man came back with a calm face and said: \"I was buying the rice for the neighborhood kitchen, where we feed families every Friday.", "You are fair, and I want to buy from your shop every week.\"", "Ziad called the supplier that night, and the rice came in the morning."]
     }
   ],
   "vocab": [
-    { "id": "bag", "ar": "كِيس", "en": "bag", "exampleAr": "اِشْتَرَيْتُ كِيس سُكَّر.", "exampleEn": "I bought a bag of sugar." },
-    { "id": "rice", "ar": "أَرُزّ", "en": "rice", "exampleAr": "نَأْكُل الأَرُزّ مَعَ الدَّجَاج.", "exampleEn": "We eat rice with chicken." },
-    { "id": "double", "ar": "ضِعْف", "en": "double", "exampleAr": "الثَّمَن ضِعْف أَمْس.", "exampleEn": "The price is double yesterday's." },
-    { "id": "price", "ar": "ثَمَن", "en": "price", "exampleAr": "مَا ثَمَن هَذَا الكِتَاب؟", "exampleEn": "What is the price of this book?" },
-    { "id": "fair", "ar": "عَادِل", "en": "fair / just", "exampleAr": "المُعَلِّم عَادِل مَعَ الجَمِيع.", "exampleEn": "The teacher is fair to everyone." }
+    {
+      "id": "bag",
+      "ar": "كِيس",
+      "en": "bag",
+      "exampleAr": "اِشْتَرَيْتُ كِيس سُكَّر.",
+      "exampleEn": "I bought a bag of sugar."
+    },
+    {
+      "id": "rice",
+      "ar": "أَرُزّ",
+      "en": "rice",
+      "exampleAr": "نَأْكُل الأَرُزّ مَعَ الدَّجَاج.",
+      "exampleEn": "We eat rice with chicken."
+    },
+    {
+      "id": "double",
+      "ar": "ضِعْف",
+      "en": "double",
+      "exampleAr": "الثَّمَن ضِعْف أَمْس.",
+      "exampleEn": "The price is double yesterday's."
+    },
+    {
+      "id": "price",
+      "ar": "ثَمَن",
+      "en": "price",
+      "exampleAr": "مَا ثَمَن هَذَا الكِتَاب؟",
+      "exampleEn": "What is the price of this book?"
+    },
+    {
+      "id": "fair",
+      "ar": "عَادِل",
+      "en": "fair / just",
+      "exampleAr": "المُعَلِّم عَادِل مَعَ الجَمِيع.",
+      "exampleEn": "The teacher is fair to everyone."
+    }
+  ],
+  "vocabQuiz": [
+    {
+      "id": "q-double",
+      "vocabId": "double",
+      "type": "meaning",
+      "correct": "double",
+      "distractors": ["half", "triple", "a little more"]
+    },
+    {
+      "id": "q-price",
+      "vocabId": "price",
+      "type": "meaning",
+      "correct": "price",
+      "distractors": ["weight", "size", "number"]
+    },
+    {
+      "id": "q-fair",
+      "vocabId": "fair",
+      "type": "meaning",
+      "correct": "fair / just",
+      "distractors": ["generous", "patient", "strong"]
+    },
+    {
+      "id": "q-bag",
+      "vocabId": "bag",
+      "type": "usage",
+      "distractors": ["I bought a box of sugar.", "I bought a jar of sugar.", "I bought a spoon of sugar."]
+    },
+    {
+      "id": "q-rice",
+      "vocabId": "rice",
+      "type": "usage",
+      "distractors": ["We eat bread with chicken.", "We eat soup with chicken.", "We eat pasta with chicken."]
+    }
   ],
   "comprehension": [
     {
       "id": "who-got-bag",
       "promptAr": "لِمَنْ أَعْطَى زِيَاد الكِيس؟",
       "promptEn": "To whom did Ziad give the bag?",
-      "options": ["لِلْمَرْأَة", "لِلرَّجُل الغَنِيّ", "لِجَار زِيَاد"],
-      "answerIndex": 0,
+      "correct": "لِلْمَرْأَة الَّتِي جَاءَتْ أَوَّلًا",
+      "distractors": ["لِلرَّجُل الَّذِي دَفَعَ أَكْثَر", "لِجَار زِيَاد القَدِيم", "لِمُورِّد الأَرُزّ"],
       "evidence": "أَعْطَى الكِيس لِلْمَرْأَة"
     },
     {
       "id": "why-rice",
       "promptAr": "لِمَاذَا أَرَادَ الرَّجُل الأَرُزّ؟",
       "promptEn": "Why did the man want the rice?",
-      "options": ["لِمَطْبَخ الحَيّ", "لِبَيْتِه فَقَط", "لِمَتْجَر آخَر"],
-      "answerIndex": 0,
-      "evidence": "كُنْتُ أَشْتَرِي الأَرُزّ لِمَطْبَخ الحَيّ"
+      "correct": "لِمَطْبَخ يُطْعِم العَائِلَات",
+      "distractors": ["لِمَطْعَم يَمْلِكُه الرَّجُل", "لِحَفْلَة فِي بَيْتِه", "لِيَبِيعَه فِي السُّوق"],
+      "evidence": "لِمَطْبَخ الحَيّ"
+    },
+    {
+      "id": "what-night",
+      "promptAr": "مَاذَا فَعَلَ زِيَاد فِي اللَّيْل؟",
+      "promptEn": "What did Ziad do that night?",
+      "correct": "اتَّصَلَ بِالمُورِّد",
+      "distractors": ["أَغْلَقَ المَتْجَر مُبَكِّرًا", "ذَهَبَ إِلَى مَطْبَخ الحَيّ", "اشْتَرَى أَرُزًّا مِنْ مَتْجَر آخَر"],
+      "evidence": "اتَّصَلَ زِيَاد بِالمُورِّد"
     }
   ],
   "exercises": {

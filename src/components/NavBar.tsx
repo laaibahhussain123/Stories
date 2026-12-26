@@ -8,6 +8,8 @@ const TABS = [
   { href: "/", label: "Today" },
   { href: "/archive", label: "Archive" },
   { href: "/review", label: "Review" },
+  { href: "/dictionary", label: "Dictionary" },
+  { href: "/settings", label: "Settings" },
 ] as const;
 
 export function NavBar() {

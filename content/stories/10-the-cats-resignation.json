@@ -2,48 +2,132 @@
   "id": "the-cats-resignation",
   "order": 10,
   "theme": "funny",
-  "title": { "ar": "اسْتِقَالَة القِطَّة", "en": "The Cat's Resignation" },
+  "title": {
+    "ar": "اسْتِقَالَة القِطَّة",
+    "en": "The Cat's Resignation"
+  },
   "paragraphs": [
     {
       "ar": "فِي صَبَاح الاثْنَيْن، وَبَيْنَمَا كَانَتْ رِيم تَشْرَب القَهْوَة، قَرَأَتْ رِيم رِسَالَة مِنْ [[manager|مُدِيرِهَا]]: «وَصَلَتْنِي [[resign|اسْتِقَالَتُك]]. نَحْنُ آسِفُون جِدًّا.» لَكِنَّ رِيم لَمْ تَكْتُب شَيْئًا!",
-      "en": "On Monday morning, while Reem was drinking coffee, Reem read a message from her manager: \"Your resignation reached me. We are very sorry.\" But Reem had not written anything!"
+      "en": "On Monday morning, while Reem was drinking coffee, Reem read a message from her manager: \"Your resignation reached me. We are very sorry.\" But Reem had not written anything!",
+      "gloss": ["on", "morning of", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["On Monday morning, while Reem was drinking coffee, Reem read a message from her manager: \"Your resignation reached me.", "We are very sorry.\"", "But Reem had not written anything!"]
     },
     {
       "ar": "كَانَ البَيْت هَادِئًا. فَتَحَتْ رِيم [[computer|الحَاسُوب]] وَقَرَأَتِ الاسْتِقَالَة. كَانَتْ فِيهَا كَلِمَات غَرِيبَة: «اسْتِقَالَة ٧٧٧ ققققق». نَظَرَتْ رِيم إِلَى الطَّاوِلَة، فَرَأَتْ [[cat|قِطَّتَهَا]] نَجْمَة نَائِمَة عَلَى لَوْحَة المَفَاتِيح!",
-      "en": "The house was quiet. Reem opened the computer and read the resignation. It had strange words in it: \"resignation 777 qqqqq\". Reem looked at the table and saw her cat, Najma, asleep on the keyboard!"
+      "en": "The house was quiet. Reem opened the computer and read the resignation. It had strange words in it: \"resignation 777 qqqqq\". Reem looked at the table and saw her cat, Najma, asleep on the keyboard!",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["The house was quiet.", "Reem opened the computer and read the resignation.", "It had strange words in it: \"resignation 777 qqqqq\".", "Reem looked at the table and saw her cat, Najma, asleep on the keyboard!"]
     },
     {
       "ar": "اتَّصَلَتْ رِيم بِالمُدِير وَقَالَتْ بِصَوْت يَرْتَجِف: «قِطَّتِي كَتَبَتِ الاسْتِقَالَة، لَسْتُ أَنَا!» سَكَتَ المُدِير لَحْظَة طَوِيلَة، ثُمَّ ضَحِكَ كَثِيرًا. قَالَ: «سَأَقْبَل اسْتِقَالَة القِطَّة، وَلَيْسَ اسْتِقَالَتَك!»",
-      "en": "Reem called the manager and said in a trembling voice: \"My cat wrote the resignation, not me!\" The manager was silent for a long moment, then laughed a lot. He said: \"I will accept the cat's resignation, but not yours!\""
+      "en": "Reem called the manager and said in a trembling voice: \"My cat wrote the resignation, not me!\" The manager was silent for a long moment, then laughed a lot. He said: \"I will accept the cat's resignation, but not yours!\"",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "resignation of", "~", "and not", "~"],
+      "sentencesEn": ["Reem called the manager and said in a trembling voice: \"My cat wrote the resignation, not me!\"", "The manager was silent for a long moment, then laughed a lot.", "He said: \"I will accept the cat's resignation, but not yours!\""]
     },
     {
       "ar": "فِي [[meeting|الاجْتِمَاع]] التَّالِي، ظَهَرَتْ نَجْمَة عَلَى الشَّاشَة، وَصَفَّقَ الجَمِيع بِسَعَادَة. ضَحِكَتْ رِيم حَتَّى دَمَعَتْ عَيْنَاهَا. قَالَ المُدِير: «مِنَ الآن، نَجْمَة هِيَ مُوَظَّفَة الشَّهْر، لَكِنْ مِنْ دُون لَوْحَة مَفَاتِيح!»",
-      "en": "In the next meeting, Najma appeared on the screen, and everyone clapped happily. Reem laughed until her eyes watered. The manager said: \"From now on, Najma is employee of the month, but without a keyboard!\""
+      "en": "In the next meeting, Najma appeared on the screen, and everyone clapped happily. Reem laughed until her eyes watered. The manager said: \"From now on, Najma is employee of the month, but without a keyboard!\"",
+      "gloss": ["~", "~", "next", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "from", "~", "~", "is", "~", "~", "~", "without", "~", "~", "~"],
+      "sentencesEn": ["In the next meeting, Najma appeared on the screen, and everyone clapped happily.", "Reem laughed until her eyes watered.", "The manager said: \"From now on, Najma is employee of the month, but without a keyboard!\""]
     }
   ],
   "vocab": [
-    { "id": "manager", "ar": "مُدِير", "en": "manager", "exampleAr": "المُدِير فِي مَكْتَبِه.", "exampleEn": "The manager is in his office." },
-    { "id": "resign", "ar": "اسْتِقَالَة", "en": "resignation", "exampleAr": "كَتَبَ الرَّجُل اسْتِقَالَتَه.", "exampleEn": "The man wrote his resignation." },
-    { "id": "computer", "ar": "حَاسُوب", "en": "computer", "exampleAr": "أَعْمَل عَلَى الحَاسُوب.", "exampleEn": "I work on the computer." },
-    { "id": "cat", "ar": "قِطَّة", "en": "cat (female)", "exampleAr": "القِطَّة تَنَام عَلَى الكُرْسِيّ.", "exampleEn": "The cat sleeps on the chair." },
-    { "id": "meeting", "ar": "اجْتِمَاع", "en": "meeting", "exampleAr": "عِنْدِي اجْتِمَاع غَدًا.", "exampleEn": "I have a meeting tomorrow." }
+    {
+      "id": "manager",
+      "ar": "مُدِير",
+      "en": "manager",
+      "exampleAr": "المُدِير فِي مَكْتَبِه.",
+      "exampleEn": "The manager is in his office."
+    },
+    {
+      "id": "resign",
+      "ar": "اسْتِقَالَة",
+      "en": "resignation",
+      "exampleAr": "كَتَبَ الرَّجُل اسْتِقَالَتَه.",
+      "exampleEn": "The man wrote his resignation."
+    },
+    {
+      "id": "computer",
+      "ar": "حَاسُوب",
+      "en": "computer",
+      "exampleAr": "أَعْمَل عَلَى الحَاسُوب.",
+      "exampleEn": "I work on the computer."
+    },
+    {
+      "id": "cat",
+      "ar": "قِطَّة",
+      "en": "cat (female)",
+      "exampleAr": "القِطَّة تَنَام عَلَى الكُرْسِيّ.",
+      "exampleEn": "The cat sleeps on the chair."
+    },
+    {
+      "id": "meeting",
+      "ar": "اجْتِمَاع",
+      "en": "meeting",
+      "exampleAr": "عِنْدِي اجْتِمَاع غَدًا.",
+      "exampleEn": "I have a meeting tomorrow."
+    }
+  ],
+  "vocabQuiz": [
+    {
+      "id": "q-manager",
+      "vocabId": "manager",
+      "type": "meaning",
+      "correct": "manager",
+      "distractors": ["colleague", "teacher", "neighbor"]
+    },
+    {
+      "id": "q-resign",
+      "vocabId": "resign",
+      "type": "meaning",
+      "correct": "resignation",
+      "distractors": ["promotion", "vacation request", "complaint"]
+    },
+    {
+      "id": "q-meeting",
+      "vocabId": "meeting",
+      "type": "meaning",
+      "correct": "meeting",
+      "distractors": ["office", "lesson", "trip"]
+    },
+    {
+      "id": "q-computer",
+      "vocabId": "computer",
+      "type": "usage",
+      "distractors": ["I work on the roof.", "I work on the farm.", "I work on the phone."]
+    },
+    {
+      "id": "q-cat",
+      "vocabId": "cat",
+      "type": "usage",
+      "distractors": ["The dog sleeps on the chair.", "The baby sleeps on the chair.", "The boy sleeps on the chair."]
+    }
   ],
   "comprehension": [
     {
       "id": "who-wrote",
       "promptAr": "مَنْ كَتَبَ الاسْتِقَالَة؟",
       "promptEn": "Who wrote the resignation?",
-      "options": ["قِطَّة رِيم", "رِيم", "المُدِير"],
-      "answerIndex": 0,
+      "correct": "قِطَّة رِيم، نَجْمَة",
+      "distractors": ["رِيم فِي اللَّيْل", "مُدِير رِيم", "زَمِيلَة رِيم"],
       "evidence": "قِطَّتِي كَتَبَتِ الاسْتِقَالَة"
     },
     {
       "id": "manager-said",
       "promptAr": "مَاذَا قَالَ المُدِير عَنْ نَجْمَة؟",
       "promptEn": "What did the manager say about Najma?",
-      "options": ["هِيَ مُوَظَّفَة الشَّهْر", "هِيَ مُتْعَبَة", "هِيَ لَيْسَتْ قِطَّة"],
-      "answerIndex": 0,
+      "correct": "نَجْمَة هِيَ مُوَظَّفَة الشَّهْر",
+      "distractors": ["نَجْمَة سَتَسْكُن فِي المَكْتَب", "نَجْمَة سَتَأْخُذ إِجَازَة طَوِيلَة", "نَجْمَة لَنْ تَحْضُر الاجْتِمَاع"],
       "evidence": "نَجْمَة هِيَ مُوَظَّفَة الشَّهْر"
+    },
+    {
+      "id": "her-voice",
+      "promptAr": "كَيْفَ كَانَ صَوْت رِيم عِنْدَمَا اتَّصَلَتْ؟",
+      "promptEn": "How was Reem's voice when she called?",
+      "correct": "يَرْتَجِف",
+      "distractors": ["مُرْتَفِع", "هَادِئ", "ضَاحِك"],
+      "evidence": "بِصَوْت يَرْتَجِف"
     }
   ],
   "exercises": {

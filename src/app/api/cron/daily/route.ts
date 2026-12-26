@@ -11,8 +11,9 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 /**
- * Called once a day by Supabase Cron (13:30 UTC = 19:00 IST) with "Authorization: Bearer <CRON_SECRET>".
- * Safe to call again at any time: a device that was already notified for the day is never notified twice.
+ * Called every 30 minutes by Supabase Cron with "Authorization: Bearer <CRON_SECRET>". Each run sends only to the
+ * devices whose own local reminder time has arrived. Safe to call again at any time: a device is never
+ * notified twice for the same local date.
  */
 export async function POST(req: Request) {
   if (!isAuthorizedCron(req.headers.get("authorization"), process.env.CRON_SECRET)) {

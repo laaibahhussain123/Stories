@@ -2,48 +2,132 @@
   "id": "the-missing-loaf",
   "order": 1,
   "theme": "mystery",
-  "title": { "ar": "الرَّغِيف المَفْقُود", "en": "The Missing Loaf" },
+  "title": {
+    "ar": "الرَّغِيف المَفْقُود",
+    "en": "The Missing Loaf"
+  },
   "paragraphs": [
     {
       "ar": "كُلَّ صَبَاح، [[disappear|يَخْتَفِي]] [[loaf|رَغِيف]] وَاحِد مِنْ مَخْبَز سَامِي. سَامِي يَضَع الخُبْز السَّاخِن عَلَى الشُّبَّاك. مَنْ يَأْخُذ الرَّغِيف؟",
-      "en": "Every morning, one loaf disappears from Sami's bakery. Sami puts the hot bread on the windowsill. Who is taking the loaf?"
+      "en": "Every morning, one loaf disappears from Sami's bakery. Sami puts the hot bread on the windowsill. Who is taking the loaf?",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["Every morning, one loaf disappears from Sami's bakery.", "Sami puts the hot bread on the windowsill.", "Who is taking the loaf?"]
     },
     {
       "ar": "فِي لَيْلَة بَارِدَة، لَمْ يَنَمْ سَامِي. كَانَ الشَّارِع سَاكِنًا. جَلَسَ تَحْتَ الشُّبَّاك وَانْتَظَرَ. قَبْلَ صَلَاة الفَجْر، سَمِعَ صَوْتًا صَغِيرًا.",
-      "en": "On a cold night, Sami did not sleep. The street was quiet. He sat under the window and waited. Before the dawn prayer, he heard a small sound."
+      "en": "On a cold night, Sami did not sleep. The street was quiet. He sat under the window and waited. Before the dawn prayer, he heard a small sound.",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "the window", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["On a cold night, Sami did not sleep.", "The street was quiet.", "He sat under the window and waited.", "Before the dawn prayer, he heard a small sound."]
     },
     {
       "ar": "ظَهَرَتْ يَد عَلَى الشُّبَّاك، ثُمَّ أَخَذَتِ الرَّغِيف! فَتَحَ سَامِي البَاب وَرَأَى [[neighbor|جَارَه]] العَجُوز، السَّيِّد كَمَال. كَانَ الرَّجُل [[ashamed|خَجْلَان]] جِدًّا. قَالَ بِصَوْت ضَعِيف: «سَامِحْنِي. أَنَا لَا أَمْلِك مَالًا.»",
-      "en": "A hand appeared at the window, then took the loaf! Sami opened the door and saw his old neighbor, Mr. Kamal. The man was very ashamed. He said in a weak voice: \"Forgive me. I have no money.\""
+      "en": "A hand appeared at the window, then took the loaf! Sami opened the door and saw his old neighbor, Mr. Kamal. The man was very ashamed. He said in a weak voice: \"Forgive me. I have no money.\"",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["A hand appeared on the windowsill, then took the loaf!", "Sami opened the door and saw his old neighbor, Mr. Kamal.", "The man was very ashamed.", "He said in a weak voice: \"Forgive me.", "I have no money.\""]
     },
     {
       "ar": "لَمْ يَغْضَب سَامِي، بَلْ ابْتَسَمَ. قَالَ: «يَا سَيِّد كَمَال، سَمِعْتُ أَنَّكَ كُنْتَ أَحْسَنَ خَبَّاز فِي المَدِينَة. خُبْزِي لَيْسَ لَذِيذًا. عَلِّمْنِي [[secret|سِرَّ]] الخُبْز الجَيِّد، وَلَكَ رَغِيف سَاخِن كُلَّ صَبَاح!» ابْتَسَمَ الرَّجُل وَقَالَ: «غَدًا، فِي السَّاعَة الخَامِسَة.» وَمُنْذُ ذَلِكَ اليَوْم، لَمْ يَخْتَفِ أَيّ رَغِيف.",
-      "en": "Sami was not angry; instead, he smiled. He said: \"Mr. Kamal, I heard that you were the best baker in the city. My bread is not tasty. Teach me the secret of good bread, and you get a hot loaf every morning!\" The man smiled and said: \"Tomorrow, at five o'clock.\" And from that day on, no loaf ever disappeared."
+      "en": "Sami was not angry; instead, he smiled. He said: \"Mr. Kamal, I heard that you were the best baker in the city. My bread is not tasty. Teach me the secret of good bread, and you get a hot loaf every morning!\" The man smiled and said: \"Tomorrow, at five o'clock.\" And from that day on, no loaf ever disappeared.",
+      "gloss": ["~", "~", "~", "~", "~", "he said", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "a loaf", "~", "~", "~", "smiled", "~", "~", "~", "at", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["Sami was not angry; instead, he smiled.", "He said: \"Mr. Kamal, I heard that you were the best baker in the city.", "My bread is not tasty.", "Teach me the secret of good bread, and you get a hot loaf every morning!\"", "The man smiled and said: \"Tomorrow, at five o'clock.\"", "And from that day on, no loaf ever disappeared."]
     }
   ],
   "vocab": [
-    { "id": "disappear", "ar": "يَخْتَفِي", "en": "disappears", "exampleAr": "يَخْتَفِي القَمَر خَلْفَ السَّحَاب.", "exampleEn": "The moon disappears behind the clouds." },
-    { "id": "loaf", "ar": "رَغِيف", "en": "a loaf (of bread)", "exampleAr": "أَكَلْتُ رَغِيفًا سَاخِنًا.", "exampleEn": "I ate a hot loaf." },
-    { "id": "neighbor", "ar": "جَار", "en": "neighbor", "exampleAr": "جَارِي طَيِّب جِدًّا.", "exampleEn": "My neighbor is very kind." },
-    { "id": "ashamed", "ar": "خَجْلَان", "en": "ashamed / embarrassed", "exampleAr": "أَنَا خَجْلَان لِأَنِّي تَأَخَّرْتُ.", "exampleEn": "I am embarrassed because I was late." },
-    { "id": "secret", "ar": "سِرّ", "en": "secret", "exampleAr": "هَذَا سِرّ، لَا تَقُلْ لِأَحَد.", "exampleEn": "This is a secret, don't tell anyone." }
+    {
+      "id": "disappear",
+      "ar": "يَخْتَفِي",
+      "en": "disappears",
+      "exampleAr": "يَخْتَفِي القَمَر خَلْفَ السَّحَاب.",
+      "exampleEn": "The moon disappears behind the clouds."
+    },
+    {
+      "id": "loaf",
+      "ar": "رَغِيف",
+      "en": "a loaf (of bread)",
+      "exampleAr": "أَكَلْتُ رَغِيفًا سَاخِنًا.",
+      "exampleEn": "I ate a hot loaf."
+    },
+    {
+      "id": "neighbor",
+      "ar": "جَار",
+      "en": "neighbor",
+      "exampleAr": "جَارِي طَيِّب جِدًّا.",
+      "exampleEn": "My neighbor is very kind."
+    },
+    {
+      "id": "ashamed",
+      "ar": "خَجْلَان",
+      "en": "ashamed / embarrassed",
+      "exampleAr": "أَنَا خَجْلَان لِأَنِّي تَأَخَّرْتُ.",
+      "exampleEn": "I am embarrassed because I was late."
+    },
+    {
+      "id": "secret",
+      "ar": "سِرّ",
+      "en": "secret",
+      "exampleAr": "هَذَا سِرّ، لَا تَقُلْ لِأَحَد.",
+      "exampleEn": "This is a secret, don't tell anyone."
+    }
+  ],
+  "vocabQuiz": [
+    {
+      "id": "q-disappear",
+      "vocabId": "disappear",
+      "type": "meaning",
+      "correct": "disappears",
+      "distractors": ["appears", "falls", "returns"]
+    },
+    {
+      "id": "q-neighbor",
+      "vocabId": "neighbor",
+      "type": "meaning",
+      "correct": "neighbor",
+      "distractors": ["relative", "customer", "guest"]
+    },
+    {
+      "id": "q-secret",
+      "vocabId": "secret",
+      "type": "meaning",
+      "correct": "secret",
+      "distractors": ["flavor", "habit", "price"]
+    },
+    {
+      "id": "q-loaf",
+      "vocabId": "loaf",
+      "type": "usage",
+      "distractors": ["I ate a hot meal.", "I ate a hot cake.", "I ate a hot potato."]
+    },
+    {
+      "id": "q-ashamed",
+      "vocabId": "ashamed",
+      "type": "usage",
+      "distractors": ["I am worried because I was late.", "I am angry because I was late.", "I am sad because I was late."]
+    }
   ],
   "comprehension": [
     {
       "id": "who-took",
       "promptAr": "مَنْ أَخَذَ الرَّغِيف؟",
       "promptEn": "Who took the loaf?",
-      "options": ["جَار سَامِي", "أَخُو سَامِي", "قِطَّة صَغِيرَة"],
-      "answerIndex": 0,
+      "correct": "جَار سَامِي العَجُوز",
+      "distractors": ["طِفْل مِنَ الحَيّ", "عَامِل فِي المَخْبَز", "سَائِح فِي المَدِينَة"],
       "evidence": "رَأَى جَارَه العَجُوز"
     },
     {
       "id": "what-asked",
       "promptAr": "مَاذَا طَلَبَ سَامِي مِنَ السَّيِّد كَمَال؟",
       "promptEn": "What did Sami ask Mr. Kamal for?",
-      "options": ["أَنْ يُعَلِّمَهُ سِرَّ الخُبْز", "أَنْ يَدْفَعَ المَال", "أَنْ يَذْهَبَ بَعِيدًا"],
-      "answerIndex": 0,
+      "correct": "أَنْ يُعَلِّمَهُ سِرَّ الخُبْز",
+      "distractors": ["أَنْ يُعْطِيَهُ رَغِيفًا جَدِيدًا", "أَنْ يَبِيعَهُ المَخْبَز", "أَنْ يُسَاعِدَهُ فِي الصَّبَاح"],
       "evidence": "عَلِّمْنِي سِرَّ الخُبْز الجَيِّد"
+    },
+    {
+      "id": "why-took",
+      "promptAr": "لِمَاذَا أَخَذَ كَمَال الرَّغِيف؟",
+      "promptEn": "Why did Kamal take the loaf?",
+      "correct": "لِأَنَّهُ لَا يَمْلِك مَالًا",
+      "distractors": ["لِأَنَّهُ يَكْرَه سَامِي", "لِأَنَّهُ نَسِيَ الإِفْطَار", "لِأَنَّهُ يُرِيد بَيْعَ الخُبْز"],
+      "evidence": "أَنَا لَا أَمْلِك مَالًا"
     }
   ],
   "exercises": {

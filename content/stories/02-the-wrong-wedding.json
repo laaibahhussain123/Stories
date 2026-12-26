@@ -2,48 +2,132 @@
   "id": "the-wrong-wedding",
   "order": 2,
   "theme": "funny",
-  "title": { "ar": "الزَّفَاف الخَاطِئ", "en": "The Wrong Wedding" },
+  "title": {
+    "ar": "الزَّفَاف الخَاطِئ",
+    "en": "The Wrong Wedding"
+  },
   "paragraphs": [
     {
       "ar": "كَانَ عُمَر [[hungry|جَائِعًا]] جِدًّا. دَخَلَ قَاعَة كَبِيرَة مَلِيئَة بِالنَّاس وَالزُّهُور وَالطَّعَام. قَالَ لِنَفْسِهِ: «هَذَا زَفَاف ابْن عَمِّي أَحْمَد!»",
-      "en": "Omar was very hungry. He entered a big hall full of people, flowers and food. He said to himself: \"This is the wedding of my cousin Ahmad!\""
+      "en": "Omar was very hungry. He entered a big hall full of people, flowers and food. He said to himself: \"This is the wedding of my cousin Ahmad!\"",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["Omar was very hungry.", "He entered a big hall full of people, flowers and food.", "He said to himself: \"This is the wedding of my cousin Ahmad!\""]
     },
     {
       "ar": "أَكَلَ عُمَر وَضَحِكَ، وَكَانَتِ المُوسِيقَى جَمِيلَة. ثُمَّ صَافَحَ [[groom|العَرِيس]] وَقَالَ: «[[congrats|مَبْرُوك]] يَا أَحْمَد!» نَظَرَ العَرِيس إِلَيْهِ بِاسْتِغْرَاب وَابْتَسَمَ.",
-      "en": "Omar ate and laughed, and the music was beautiful. Then he shook the groom's hand and said: \"Congratulations, Ahmad!\" The groom looked at him in surprise and smiled."
+      "en": "Omar ate and laughed, and the music was beautiful. Then he shook the groom's hand and said: \"Congratulations, Ahmad!\" The groom looked at him in surprise and smiled.",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["Omar ate and laughed, and the music was beautiful.", "Then he shook the groom's hand and said: \"Congratulations, Ahmad!\"", "The groom looked at him in surprise and smiled."]
     },
     {
       "ar": "بَعْد سَاعَة، سَأَلَتْهُ سَيِّدَة عَجُوز: «مِنْ أَيّ عَائِلَة أَنْتَ؟» قَالَ: «أَنَا ابْن عَمّ العَرِيس.» ضَحِكَتِ السَّيِّدَة وَقَالَتْ: «اسْمُهُ أَحْمَد النَّجَّار، وَلَيْسَ لَهُ ابْن عَمّ اسْمُهُ عُمَر!» فَتَحَ عُمَر هَاتِفَه وَقَرَأَ [[invitation|الدَّعْوَة]]: الزَّفَاف يَوْم الجُمُعَة القَادِمَة!",
-      "en": "An hour later, an old lady asked him: \"Which family are you from?\" He said: \"I am the groom's cousin.\" The lady laughed and said: \"His name is Ahmad al-Najjar, and he has no cousin named Omar!\" Omar opened his phone and read the invitation: the wedding is next Friday!"
+      "en": "An hour later, an old lady asked him: \"Which family are you from?\" He said: \"I am the groom's cousin.\" The lady laughed and said: \"His name is Ahmad al-Najjar, and he has no cousin named Omar!\" Omar opened his phone and read the invitation: the wedding is next Friday!",
+      "gloss": ["~", "~", "~", "~", "~", "~", "which", "~", "~", "~", "I am", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "whose name is", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["An hour later, an old lady asked him: \"Which family are you from?\"", "He said: \"I am the groom's cousin.\"", "The lady laughed and said: \"His name is Ahmad al-Najjar, and he has no cousin named Omar!\"", "Omar opened his phone and read the invitation: the wedding is next Friday!"]
     },
     {
       "ar": "أَرَادَ عُمَر أَنْ يَهْرُب، لَكِنَّ وَالِد العَرِيس قَالَ: «لَا تَخْجَل، [[guest|الضَّيْف]] عَزِيز!» وَأَعْطَاهُ حَلْوَى. وَفِي الجُمُعَة القَادِمَة، سَأَلَهُ ابْن عَمِّه الحَقِيقِيّ: «هَلْ أَنْتَ جَائِع؟» قَالَ عُمَر: «لَا، شُكْرًا. أَكَلْتُ الأُسْبُوع المَاضِي!»",
-      "en": "Omar wanted to run away, but the groom's father said: \"Don't be embarrassed, the guest is dear!\" and gave him sweets. The next Friday, his real cousin asked him: \"Are you hungry?\" Omar said: \"No, thank you. I ate last week!\""
+      "en": "Omar wanted to run away, but the groom's father said: \"Don't be embarrassed, the guest is dear!\" and gave him sweets. The next Friday, his real cousin asked him: \"Are you hungry?\" Omar said: \"No, thank you. I ate last week!\"",
+      "gloss": ["~", "~", "~", "~", "~", "~", "of the groom", "~", "~", "~", "~", "~", "~", "~", "~", "~", "the next", "~", "~", "~", "~", "~", "~", "~", "~", "~", "no", "~", "~", "~", "~"],
+      "sentencesEn": ["Omar wanted to run away, but the groom's father said: \"Don't be embarrassed, the guest is dear!\"", "And he gave him sweets.", "The next Friday, his real cousin asked him: \"Are you hungry?\"", "Omar said: \"No, thank you.", "I ate last week!\""]
     }
   ],
   "vocab": [
-    { "id": "hungry", "ar": "جَائِع", "en": "hungry", "exampleAr": "أَنَا جَائِع. أُرِيد طَعَامًا.", "exampleEn": "I am hungry. I want food." },
-    { "id": "groom", "ar": "عَرِيس", "en": "groom", "exampleAr": "العَرِيس يَلْبَس بَدْلَة سَوْدَاء.", "exampleEn": "The groom wears a black suit." },
-    { "id": "congrats", "ar": "مَبْرُوك", "en": "congratulations", "exampleAr": "مَبْرُوك النَّجَاح!", "exampleEn": "Congratulations on the success!" },
-    { "id": "invitation", "ar": "دَعْوَة", "en": "invitation", "exampleAr": "وَصَلَتْنِي دَعْوَة جَمِيلَة.", "exampleEn": "A lovely invitation reached me." },
-    { "id": "guest", "ar": "ضَيْف", "en": "guest", "exampleAr": "الضَّيْف يَشْرَب الشَّاي.", "exampleEn": "The guest is drinking tea." }
+    {
+      "id": "hungry",
+      "ar": "جَائِع",
+      "en": "hungry",
+      "exampleAr": "أَنَا جَائِع. أُرِيد طَعَامًا.",
+      "exampleEn": "I am hungry. I want food."
+    },
+    {
+      "id": "groom",
+      "ar": "عَرِيس",
+      "en": "groom",
+      "exampleAr": "العَرِيس يَلْبَس بَدْلَة سَوْدَاء.",
+      "exampleEn": "The groom wears a black suit."
+    },
+    {
+      "id": "congrats",
+      "ar": "مَبْرُوك",
+      "en": "congratulations",
+      "exampleAr": "مَبْرُوك النَّجَاح!",
+      "exampleEn": "Congratulations on the success!"
+    },
+    {
+      "id": "invitation",
+      "ar": "دَعْوَة",
+      "en": "invitation",
+      "exampleAr": "وَصَلَتْنِي دَعْوَة جَمِيلَة.",
+      "exampleEn": "A lovely invitation reached me."
+    },
+    {
+      "id": "guest",
+      "ar": "ضَيْف",
+      "en": "guest",
+      "exampleAr": "الضَّيْف يَشْرَب الشَّاي.",
+      "exampleEn": "The guest is drinking tea."
+    }
+  ],
+  "vocabQuiz": [
+    {
+      "id": "q-groom",
+      "vocabId": "groom",
+      "type": "meaning",
+      "correct": "groom",
+      "distractors": ["waiter", "host", "photographer"]
+    },
+    {
+      "id": "q-invitation",
+      "vocabId": "invitation",
+      "type": "meaning",
+      "correct": "invitation",
+      "distractors": ["message", "address", "ticket"]
+    },
+    {
+      "id": "q-congrats",
+      "vocabId": "congrats",
+      "type": "meaning",
+      "correct": "congratulations",
+      "distractors": ["welcome", "thank you", "goodbye"]
+    },
+    {
+      "id": "q-hungry",
+      "vocabId": "hungry",
+      "type": "usage",
+      "distractors": ["I am sleepy. I want food.", "I am angry. I want food.", "I am thirsty. I want food."]
+    },
+    {
+      "id": "q-guest",
+      "vocabId": "guest",
+      "type": "usage",
+      "distractors": ["The cook is drinking tea.", "The neighbor is drinking tea.", "The doctor is drinking tea."]
+    }
   ],
   "comprehension": [
     {
       "id": "why-laugh",
       "promptAr": "لِمَاذَا ضَحِكَتِ السَّيِّدَة العَجُوز؟",
       "promptEn": "Why did the old lady laugh?",
-      "options": ["لِأَنَّ عُمَر لَيْسَ مِنَ العَائِلَة", "لِأَنَّ الطَّعَام لَذِيذ", "لِأَنَّهَا جَائِعَة"],
-      "answerIndex": 0,
+      "correct": "لِأَنَّ عُمَر لَيْسَ مِنَ العَائِلَة",
+      "distractors": ["لِأَنَّ عُمَر لَبِسَ بَدْلَة غَرِيبَة", "لِأَنَّ عُمَر نَسِيَ اسْم العَرِيس", "لِأَنَّ عُمَر أَكَلَ طَعَام الضُّيُوف"],
       "evidence": "لَيْسَ لَهُ ابْن عَمّ اسْمُهُ عُمَر"
     },
     {
       "id": "real-date",
       "promptAr": "مَتَى زَفَاف ابْن عَمّ عُمَر؟",
       "promptEn": "When is the wedding of Omar's cousin?",
-      "options": ["يَوْم الجُمُعَة القَادِمَة", "اليَوْم", "غَدًا"],
-      "answerIndex": 0,
+      "correct": "يَوْم الجُمُعَة القَادِمَة",
+      "distractors": ["يَوْم السَّبْت القَادِم", "بَعْد شَهْر وَاحِد", "مَسَاء اليَوْم نَفْسِه"],
       "evidence": "الزَّفَاف يَوْم الجُمُعَة القَادِمَة"
+    },
+    {
+      "id": "why-calm",
+      "promptAr": "لِمَاذَا لَمْ يَغْضَب وَالِد العَرِيس؟",
+      "promptEn": "Why was the groom's father not angry?",
+      "correct": "لِأَنَّ الضَّيْف عَزِيز",
+      "distractors": ["لِأَنَّهُ كَانَ يَعْرِف عُمَر", "لِأَنَّ الطَّعَام كَانَ كَثِيرًا", "لِأَنَّ عُمَر دَفَعَ ثَمَن الطَّعَام"],
+      "evidence": "الضَّيْف عَزِيز"
     }
   ],
   "exercises": {

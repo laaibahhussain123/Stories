@@ -1,5 +1,6 @@
 import type { Story, Vocab } from "./schema";
 import { normalizeArabic, countWords } from "./arabic";
+import { tokenizeParagraph, sentenceText } from "./words";
 
 /** Small deterministic PRNG so server and client render the same option order. */
 function mulberry32(seed: number) {
@@ -45,23 +46,91 @@ export function buildMeaningQuestion(word: Vocab, pool: readonly Vocab[], seed: 
   return { vocabId: word.id, promptAr: word.ar, options, answerIndex: options.indexOf(word.en) };
 }
 
-export function buildVocabQuiz(story: Story): MeaningQuestion[] {
-  return story.vocab.map((v) => buildMeaningQuestion(v, story.vocab, `${story.id}:${v.id}`));
-}
+export type McqQuestion = {
+  id: string;
+  options: string[];
+  answerIndex: number;
+};
 
-/** Comprehension options are shuffled deterministically so the right answer is not always first. */
-export function shuffledComprehension(story: Story) {
-  return story.comprehension.map((q) => {
-    const order = seededShuffle(
-      q.options.map((_, i) => i),
-      `${story.id}:${q.id}`,
-    );
+export type VocabQuestion = McqQuestion & {
+  kind: "meaning" | "usage";
+  vocabId: string;
+  /** The Arabic shown to the learner: the story sentence (meaning) or the example sentence (usage). */
+  stemAr: string;
+  /** The word to highlight inside the stem (meaning questions only). */
+  focus?: string;
+  promptEn: string;
+  /** Shown after answering. */
+  translationEn: string;
+  word: { ar: string; en: string };
+};
+
+/**
+ * Vocabulary test, built from content that was written and checked ahead of time.
+ * Option order is a fixed shuffle per question, so the right answer is not always in the same slot.
+ */
+export function buildVocabQuestions(story: Story): VocabQuestion[] {
+  return story.vocabQuiz.map((q) => {
+    const word = story.vocab.find((v) => v.id === q.vocabId)!;
+    const correct = q.correct ?? word.exampleEn;
+    const options = seededShuffle([correct, ...q.distractors], `${story.id}:${q.id}`);
+    const base = { id: q.id, options, answerIndex: options.indexOf(correct), vocabId: q.vocabId, word: { ar: word.ar, en: word.en } };
+    if (q.type === "usage") {
+      return { ...base, kind: "usage" as const, stemAr: word.exampleAr, promptEn: "Which English sentence matches this Arabic sentence?", translationEn: word.exampleEn };
+    }
+    const found = findSentenceWith(story, q.vocabId);
     return {
-      ...q,
-      options: order.map((i) => q.options[i]),
-      answerIndex: order.indexOf(q.answerIndex),
+      ...base,
+      kind: "meaning" as const,
+      stemAr: found?.sentenceAr ?? word.exampleAr,
+      focus: found?.focus,
+      promptEn: "What does the highlighted word mean in this sentence?",
+      translationEn: found?.sentenceEn ?? word.exampleEn,
     };
   });
+}
+
+/** The story sentence that contains a featured word, plus that word as it appears there. */
+export function findSentenceWith(story: Story, vocabId: string) {
+  for (const p of story.paragraphs) {
+    const w = tokenizeParagraph(p.ar);
+    const t = w.tokens.find((x) => x.vocabId === vocabId);
+    if (t) return { sentenceAr: sentenceText(w, t.sentence), sentenceEn: p.sentencesEn[t.sentence], focus: t.word };
+  }
+  return null;
+}
+
+export type CompQuestion = McqQuestion & { promptAr: string; promptEn: string; evidence: string };
+
+export function buildCompQuestions(story: Story): CompQuestion[] {
+  return story.comprehension.map((q) => {
+    const options = seededShuffle([q.correct, ...q.distractors], `${story.id}:${q.id}`);
+    return { id: q.id, promptAr: q.promptAr, promptEn: q.promptEn, evidence: q.evidence, options, answerIndex: options.indexOf(q.correct) };
+  });
+}
+
+export type PronItem = { id: string; kind: "word" | "phrase"; ar: string; en: string };
+
+/** Pronunciation practice: the five featured words and one short phrase, all taken from the story data. */
+export function buildPronItems(story: Story): PronItem[] {
+  const words: PronItem[] = story.vocab.map((v) => ({ id: `w-${v.id}`, kind: "word", ar: v.ar, en: v.en }));
+  const shortest = [...story.vocab].sort((a, b) => countWords(a.exampleAr) - countWords(b.exampleAr))[0];
+  return [...words, { id: `p-${shortest.id}`, kind: "phrase", ar: shortest.exampleAr, en: shortest.exampleEn }];
+}
+
+export type TextMatch = { status: "match" | "partial" | "differs"; matched: number; total: number };
+
+/**
+ * Compares what the browser heard with the expected text. This is a text comparison only:
+ * it says nothing about how good the pronunciation was.
+ */
+export function compareText(expected: string, heard: string): TextMatch {
+  const exp = normalizeArabic(expected).split(" ").filter(Boolean);
+  const got = new Set(normalizeArabic(heard).split(" ").filter(Boolean));
+  const matched = exp.filter((w) => got.has(w)).length;
+  const exact = normalizeArabic(expected) === normalizeArabic(heard);
+  const status = exact || (exp.length > 0 && matched === exp.length) ? "match" : matched * 2 >= exp.length && matched > 0 ? "partial" : "differs";
+  return { status, matched, total: exp.length };
 }
 
 export type OpenFeedback = {

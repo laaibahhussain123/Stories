@@ -2,6 +2,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { supabaseEnv } from "./env";
 import { MAX_ACTIVE_SUBSCRIPTIONS, SCHEDULE } from "./config";
 import type { PushStore, SendOutcome, SubRow } from "./reminders";
+import { minuteToTime, timeToMinute, LEGACY_TIME_ZONE, DEFAULT_REMINDER_TIME } from "./reminder-time";
 
 /**
  * Server-only. Uses the Supabase service-role key, which never reaches the browser.
@@ -28,15 +29,26 @@ export class SupabasePushStore implements PushStore {
     return this.injected ?? adminClient();
   }
 
-  async claimBatch(runDate: string, limit: number, maxAttempts: number): Promise<SubRow[]> {
+  async claimBatch(now: Date, limit: number, maxAttempts: number): Promise<SubRow[]> {
     const data = must(
-      await this.db.rpc("claim_push_batch", { p_run_date: runDate, p_limit: limit, p_max_attempts: maxAttempts }),
-      "claim_push_batch",
+      await this.db.rpc("claim_due_push_batch", {
+        p_now: now.toISOString(),
+        p_limit: limit,
+        p_max_attempts: maxAttempts,
+        p_grace_minutes: SCHEDULE.graceMinutes,
+      }),
+      "claim_due_push_batch",
     );
-    return (data ?? []) as SubRow[];
+    return ((data ?? []) as { id: string; endpoint: string; p256dh: string; auth: string; run_date: string }[]).map((r) => ({
+      id: r.id,
+      endpoint: r.endpoint,
+      p256dh: r.p256dh,
+      auth: r.auth,
+      runDate: String(r.run_date).slice(0, 10),
+    }));
   }
 
-  async record(runDate: string, sub: SubRow, r: SendOutcome): Promise<void> {
+  async record(sub: SubRow, r: SendOutcome): Promise<void> {
     if (r.outcome === "expired") {
       // The push service says this subscription is gone for good: remove it (deliveries cascade).
       must(await this.db.from("push_subscriptions").delete().eq("id", sub.id), "delete expired");
@@ -50,16 +62,20 @@ export class SupabasePushStore implements PushStore {
           last_error: r.error ?? null,
           updated_at: new Date().toISOString(),
         })
-        .eq("run_date", runDate)
+        .eq("run_date", sub.runDate)
         .eq("subscription_id", sub.id),
       "record delivery",
     );
   }
 
-  async countRemaining(runDate: string, maxAttempts: number): Promise<number> {
+  async countRemaining(now: Date, maxAttempts: number): Promise<number> {
     const data = must(
-      await this.db.rpc("count_push_remaining", { p_run_date: runDate, p_max_attempts: maxAttempts }),
-      "count_push_remaining",
+      await this.db.rpc("count_due_push_remaining", {
+        p_now: now.toISOString(),
+        p_max_attempts: maxAttempts,
+        p_grace_minutes: SCHEDULE.graceMinutes,
+      }),
+      "count_due_push_remaining",
     );
     return Number(data ?? 0);
   }
@@ -67,9 +83,13 @@ export class SupabasePushStore implements PushStore {
 
 /* ---------- subscription management used by the API routes ---------- */
 
+export type ReminderPrefs = { time?: string; timezone?: string };
+
+/** Saves (or refreshes) a device. Without prefs an existing device keeps its saved time and timezone. */
 export async function saveSubscription(
   sub: { endpoint: string; keys: { p256dh: string; auth: string } },
   userAgent: string | null,
+  prefs: ReminderPrefs = {},
 ): Promise<"ok" | "full"> {
   const db = adminClient();
   const existing = must(
@@ -84,28 +104,68 @@ export async function saveSubscription(
     if (error) throw new Error(`count subscriptions: ${error.message}`);
     if ((count ?? 0) >= MAX_ACTIVE_SUBSCRIPTIONS) return "full";
   }
-  must(
-    await db.from("push_subscriptions").upsert(
-      {
-        endpoint: sub.endpoint,
-        p256dh: sub.keys.p256dh,
-        auth: sub.keys.auth,
-        user_agent: userAgent,
-        active: true,
-        last_seen_at: new Date().toISOString(),
-      },
-      { onConflict: "endpoint" },
-    ),
-    "save subscription",
-  );
+  const row: Record<string, unknown> = {
+    endpoint: sub.endpoint,
+    p256dh: sub.keys.p256dh,
+    auth: sub.keys.auth,
+    user_agent: userAgent,
+    active: true,
+    last_seen_at: new Date().toISOString(),
+  };
+  if (prefs.time) row.reminder_minute = timeToMinute(prefs.time);
+  if (prefs.timezone) row.timezone = prefs.timezone;
+  const saved = must(await db.from("push_subscriptions").upsert(row, { onConflict: "endpoint" }).select("id").single(), "save subscription");
+  if (prefs.time || prefs.timezone) await skipPassedToday((saved as { id: string }).id);
   return "ok";
+}
+
+/** If the chosen time has already passed on the device's clock today, the next reminder is tomorrow. */
+async function skipPassedToday(id: string): Promise<void> {
+  must(await adminClient().rpc("skip_passed_reminder_today", { p_id: id, p_now: new Date().toISOString() }), "skip passed reminder");
+}
+
+export type DeviceSettings = { time: string; timezone: string };
+
+export async function getSettings(endpoint: string, auth: string): Promise<DeviceSettings | null> {
+  const row = must(
+    await adminClient()
+      .from("push_subscriptions")
+      .select("reminder_minute, timezone")
+      .eq("endpoint", endpoint)
+      .eq("auth", auth)
+      .eq("active", true)
+      .maybeSingle(),
+    "get settings",
+  ) as { reminder_minute: number | null; timezone: string | null } | null;
+  if (!row) return null;
+  return {
+    time: row.reminder_minute == null ? DEFAULT_REMINDER_TIME : minuteToTime(row.reminder_minute),
+    timezone: row.timezone ?? LEGACY_TIME_ZONE,
+  };
+}
+
+/** Changes a device's time and timezone. Needs the same endpoint + auth secret as unsubscribe. */
+export async function updateSettings(endpoint: string, auth: string, time: string, timezone: string): Promise<boolean> {
+  const rows = must(
+    await adminClient()
+      .from("push_subscriptions")
+      .update({ reminder_minute: timeToMinute(time), timezone, last_seen_at: new Date().toISOString() })
+      .eq("endpoint", endpoint)
+      .eq("auth", auth)
+      .eq("active", true)
+      .select("id"),
+    "update settings",
+  ) as { id: string }[];
+  if (!rows.length) return false;
+  await skipPassedToday(rows[0].id);
+  return true;
 }
 
 export async function removeSubscription(endpoint: string, auth: string): Promise<void> {
   must(await adminClient().from("push_subscriptions").delete().eq("endpoint", endpoint).eq("auth", auth), "remove subscription");
 }
 
-export async function findSubscription(endpoint: string, auth: string): Promise<SubRow | null> {
+export async function findSubscription(endpoint: string, auth: string): Promise<Omit<SubRow, "runDate"> | null> {
   const row = must(
     await adminClient()
       .from("push_subscriptions")
@@ -116,7 +176,7 @@ export async function findSubscription(endpoint: string, auth: string): Promise<
       .maybeSingle(),
     "find subscription",
   );
-  return (row as SubRow | null) ?? null;
+  return (row as Omit<SubRow, "runDate"> | null) ?? null;
 }
 
 /** Returns false when a test was already sent within the cooldown (atomic: one conditional update). */
