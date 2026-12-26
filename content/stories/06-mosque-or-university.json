@@ -1,0 +1,64 @@
+{
+  "id": "mosque-or-university",
+  "order": 6,
+  "theme": "funny",
+  "title": { "ar": "الجَامِع أَمِ الجَامِعَة؟", "en": "The Mosque or the University?" },
+  "paragraphs": [
+    {
+      "ar": "قَالَتْ لَيْلَى لِسَائِق التَّاكْسِي [[quick|بِسُرْعَة]]: «إِلَى الجَامِعَة، مِنْ فَضْلِك!» كَانَتْ تَحْمِل حَقِيبَة ثَقِيلَة وَدَفْتَرًا، وَكَانَ عِنْدَهَا امْتِحَان بَعْد عِشْرِين دَقِيقَة. قَالَ السَّائِق: «حَاضِر!»",
+      "en": "Layla said to the taxi driver quickly: \"To the university, please!\" She was carrying a heavy bag and a notebook, and she had an exam in twenty minutes. The driver said: \"Right away!\""
+    },
+    {
+      "ar": "سَارَتِ السَّيَّارَة، وَكَانَ الطَّرِيق طَوِيلًا، وَالسَّائِق يَتَكَلَّم وَيَتَكَلَّم عَنِ الطَّقْس وَالأَسْعَار. لَيْلَى تَنْظُر إِلَى السَّاعَة وَلَا تَسْمَع. بَعْد قَلِيل، تَوَقَّفَتِ السَّيَّارَة. قَالَ السَّائِق: «[[arrive|وَصَلْنَا]]!»",
+      "en": "The car moved, the road was long, and the driver talked and talked about the weather and prices. Layla looked at the clock and did not listen. After a little while, the car stopped. The driver said: \"We have arrived!\""
+    },
+    {
+      "ar": "نَظَرَتْ لَيْلَى مِنَ [[window|النَّافِذَة]]. رَأَتْ [[minaret|مَنَارَة]] عَالِيَة! قَالَتْ: «هَذَا جَامِع، لَيْسَ جَامِعَة!» وَضَعَتْ يَدَهَا عَلَى رَأْسِهَا. قَالَ السَّائِق بِدَهْشَة: «قُلْتِ: الجَامِع!»",
+      "en": "Layla looked out of the window. She saw a tall minaret! She said: \"This is a mosque, not a university!\" She put her hand on her head. The driver said in surprise: \"You said: the mosque!\""
+    },
+    {
+      "ar": "ثُمَّ انْطَلَقَ بَيْن الشَّوَارِع الصَّغِيرَة، وَوَصَلَتْ لَيْلَى قَبْل الامْتِحَان بِدَقِيقَتَيْن. قَبْل أَنْ تَنْزِل، قَالَ السَّائِق: «الكَلِمَتَان مِنْ [[root|أَصْل]] وَاحِد، هُوَ الفِعْل جَمَعَ. كِلَاهُمَا مَكَان يَجْتَمِع فِيهِ النَّاس!» ضَحِكَتْ لَيْلَى: «وَأَنَا لَنْ أَتَكَلَّم بِسُرْعَة بَعْد اليَوْم!»",
+      "en": "Then he drove off through the small streets, and Layla arrived two minutes before the exam. Before she got out, the driver said: \"The two words come from one root, the verb 'jama'a' (to gather). Both are places where people gather!\" Layla laughed: \"And I will never speak fast again!\""
+    }
+  ],
+  "vocab": [
+    { "id": "quick", "ar": "بِسُرْعَة", "en": "quickly", "exampleAr": "أَكَلَ الوَلَد بِسُرْعَة.", "exampleEn": "The boy ate quickly." },
+    { "id": "arrive", "ar": "وَصَلَ", "en": "arrived", "exampleAr": "وَصَلَ القِطَار مُتَأَخِّرًا.", "exampleEn": "The train arrived late." },
+    { "id": "window", "ar": "نَافِذَة", "en": "window", "exampleAr": "افْتَحِ النَّافِذَة، مِنْ فَضْلِك.", "exampleEn": "Open the window, please." },
+    { "id": "minaret", "ar": "مَنَارَة", "en": "minaret", "exampleAr": "المَنَارَة عَالِيَة جِدًّا.", "exampleEn": "The minaret is very tall." },
+    { "id": "root", "ar": "أَصْل", "en": "root / origin", "exampleAr": "أَصْل الكَلِمَة عَرَبِيّ.", "exampleEn": "The origin of the word is Arabic." }
+  ],
+  "comprehension": [
+    {
+      "id": "what-saw",
+      "promptAr": "مَاذَا رَأَتْ لَيْلَى مِنَ النَّافِذَة؟",
+      "promptEn": "What did Layla see from the window?",
+      "options": ["مَنَارَة عَالِيَة", "جَامِعَة كَبِيرَة", "مَطْعَم صَغِير"],
+      "answerIndex": 0,
+      "evidence": "رَأَتْ مَنَارَة عَالِيَة"
+    },
+    {
+      "id": "how-early",
+      "promptAr": "كَمْ دَقِيقَة قَبْل الامْتِحَان وَصَلَتْ لَيْلَى؟",
+      "promptEn": "How many minutes before the exam did Layla arrive?",
+      "options": ["دَقِيقَتَيْن", "عِشْرِين دَقِيقَة", "سَاعَة"],
+      "answerIndex": 0,
+      "evidence": "قَبْل الامْتِحَان بِدَقِيقَتَيْن"
+    }
+  ],
+  "exercises": {
+    "fact": {
+      "promptAr": "مَاذَا قَالَتْ لَيْلَى لِلسَّائِق فِي البِدَايَة؟",
+      "promptEn": "What did Layla say to the driver at the beginning?",
+      "accepted": ["إِلَى الجَامِعَة، مِنْ فَضْلِك", "إِلَى الجَامِعَة", "إِلَى الجَامِعَة مِنْ فَضْلِك"],
+      "display": "إِلَى الجَامِعَة، مِنْ فَضْلِك",
+      "evidence": "إِلَى الجَامِعَة، مِنْ فَضْلِك"
+    },
+    "open": {
+      "promptAr": "إِلَى أَيْن أُرِيد أَنْ أَذْهَب اليَوْم؟",
+      "promptEn": "Where do I want to go today?",
+      "exampleAr": "أُرِيد أَنْ أَذْهَب إِلَى الحَدِيقَة.",
+      "exampleEn": "I want to go to the garden."
+    }
+  }
+}

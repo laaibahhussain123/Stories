@@ -1,0 +1,64 @@
+{
+  "id": "the-wallet",
+  "order": 3,
+  "theme": "choice",
+  "title": { "ar": "المَحْفَظَة", "en": "The Wallet" },
+  "paragraphs": [
+    {
+      "ar": "فِي مَوْقِف الحَافِلَة، وَجَدَ يُوسُف [[wallet|مَحْفَظَة]] سَوْدَاء. كَانَتْ فِيهَا نُقُود كَثِيرَة! لَكِنَّ يُوسُف لَا يَمْلِك ثَمَن [[ticket|التَّذْكِرَة]]، وَعِنْدَهُ امْتِحَان بَعْد سَاعَة. قَبْل قَلِيل، قَالَ لَهُ سَائِق الحَافِلَة بِغَضَب: «لَا تَذْكِرَة، لَا رُكُوب!»",
+      "en": "At the bus stop, Yusuf found a black wallet. It had a lot of money in it! But Yusuf could not afford the ticket, and he had an exam in an hour. A moment ago, the bus driver had told him angrily: \"No ticket, no ride!\""
+    },
+    {
+      "ar": "وَقَفَ يُوسُف وَفَكَّرَ طَوِيلًا. كَانَ قَلْبُه يَدُقّ بِسُرْعَة شَدِيدَة. هَلْ يَأْخُذ قَلِيلًا مِنَ النُّقُود؟ لَا أَحَد يَرَاه. ثُمَّ نَظَرَ إِلَى المَحْفَظَة وَقَالَ: «لَيْسَتْ لِي.»",
+      "en": "Yusuf stood and thought for a long time. His heart was beating very fast. Should he take a little of the money? No one could see him. Then he looked at the wallet and said: \"It is not mine.\""
+    },
+    {
+      "ar": "[[run|رَكَضَ]] يُوسُف خَلْف الحَافِلَة وَهِيَ تَتَحَرَّك، وَطَرَقَ البَاب. فَتَحَ السَّائِق، فَقَالَ يُوسُف: «وَجَدْتُ هَذِه عَلَى الأَرْض. هَلْ هِيَ لَك؟»",
+      "en": "Yusuf ran after the bus while it was moving, and knocked on the door. The driver opened it, and Yusuf said: \"I found this on the ground. Is it yours?\""
+    },
+    {
+      "ar": "نَظَرَ السَّائِق إِلَى المَحْفَظَة بِدَهْشَة. كَانَتْ مَحْفَظَتَه! كَانَ وَجْهُه أَحْمَر. قَالَ: «أَنَا [[sorry|آسِف]] يَا بُنَيّ. اِرْكَبْ، الرِّحْلَة [[free|مَجَّانًا]] اليَوْم!» وَوَصَلَ يُوسُف إِلَى الامْتِحَان فِي الوَقْت المُحَدَّد.",
+      "en": "The driver looked at the wallet in amazement. It was his wallet! His face was red. He said: \"I am sorry, my boy. Get on, the ride is free today!\" And Yusuf reached the exam on time."
+    }
+  ],
+  "vocab": [
+    { "id": "wallet", "ar": "مَحْفَظَة", "en": "wallet", "exampleAr": "مَحْفَظَتِي فِي الحَقِيبَة.", "exampleEn": "My wallet is in the bag." },
+    { "id": "ticket", "ar": "تَذْكِرَة", "en": "ticket", "exampleAr": "اِشْتَرَيْتُ تَذْكِرَة لِلْقِطَار.", "exampleEn": "I bought a ticket for the train." },
+    { "id": "run", "ar": "رَكَضَ", "en": "ran", "exampleAr": "رَكَضَ الوَلَد إِلَى أُمِّه.", "exampleEn": "The boy ran to his mother." },
+    { "id": "sorry", "ar": "آسِف", "en": "sorry", "exampleAr": "أَنَا آسِف، تَأَخَّرْتُ.", "exampleEn": "I am sorry, I am late." },
+    { "id": "free", "ar": "مَجَّانًا", "en": "for free", "exampleAr": "الدُّخُول مَجَّانًا اليَوْم.", "exampleEn": "Entry is free today." }
+  ],
+  "comprehension": [
+    {
+      "id": "why-no-ride",
+      "promptAr": "لِمَاذَا لَمْ يَرْكَب يُوسُف الحَافِلَة فِي البِدَايَة؟",
+      "promptEn": "Why did Yusuf not ride the bus at first?",
+      "options": ["لَا يَمْلِك ثَمَن التَّذْكِرَة", "كَانَ مَرِيضًا", "نَسِيَ كِتَابَه"],
+      "answerIndex": 0,
+      "evidence": "لَا يَمْلِك ثَمَن التَّذْكِرَة"
+    },
+    {
+      "id": "whose-wallet",
+      "promptAr": "لِمَنْ كَانَتِ المَحْفَظَة؟",
+      "promptEn": "Whose wallet was it?",
+      "options": ["لِسَائِق الحَافِلَة", "لِمُعَلِّم يُوسُف", "لِأُمّ يُوسُف"],
+      "answerIndex": 0,
+      "evidence": "كَانَتْ مَحْفَظَتَه"
+    }
+  ],
+  "exercises": {
+    "fact": {
+      "promptAr": "مَاذَا قَالَ السَّائِق لِيُوسُف فِي البِدَايَة؟",
+      "promptEn": "What did the driver say to Yusuf at the beginning?",
+      "accepted": ["لَا تَذْكِرَة، لَا رُكُوب", "لَا تَذْكِرَة لَا رُكُوب"],
+      "display": "لَا تَذْكِرَة، لَا رُكُوب",
+      "evidence": "لَا تَذْكِرَة، لَا رُكُوب"
+    },
+    "open": {
+      "promptAr": "مَاذَا يَفْعَل الإِنْسَان الصَّادِق إِذَا وَجَدَ مَحْفَظَة؟",
+      "promptEn": "What does an honest person do if they find a wallet?",
+      "exampleAr": "يَبْحَث عَنْ صَاحِبِهَا وَيُعِيدُهَا إِلَيْهِ.",
+      "exampleEn": "He looks for its owner and gives it back to him."
+    }
+  }
+}

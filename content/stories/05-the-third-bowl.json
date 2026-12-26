@@ -1,0 +1,64 @@
+{
+  "id": "the-third-bowl",
+  "order": 5,
+  "theme": "kindness",
+  "title": { "ar": "الطَّبَق الثَّالِث", "en": "The Third Bowl" },
+  "paragraphs": [
+    {
+      "ar": "عَلَى [[table|مَائِدَة]] هُدَى ثَلَاثَة أَطْبَاق مِنَ [[soup|الحَسَاء]] السَّاخِن، وَفِي البَيْت شَخْصَان فَقَط! رَائِحَة الحَسَاء جَمِيلَة، وَهُدَى وَزَوْجُهَا يَنْتَظِرَان المَغْرِب. لِمَاذَا؟",
+      "en": "On Huda's table there are three bowls of hot soup, and there are only two people in the house! The soup smells lovely, and Huda and her husband are waiting for sunset. Why?"
+    },
+    {
+      "ar": "قَبْل أَذَان المَغْرِب، حَمَلَتْ هُدَى [[dish|الطَّبَق]] الثَّالِث وَ[[knock|طَرَقَتْ]] بَاب جَارَتِهَا الجَدِيدَة. لَمْ يَفْتَحْ أَحَد. كَانَ الشَّارِع هَادِئًا. جَلَسَتْ هُدَى عَلَى السُّلَّم وَانْتَظَرَتْ بِ[[patience|صَبْر]]، وَالطَّبَق سَاخِن بَيْن يَدَيْهَا.",
+      "en": "Before the sunset call to prayer, Huda carried the third bowl and knocked on the door of her new neighbor. No one opened. The street was quiet. Huda sat on the stairs and waited patiently, the warm bowl between her hands."
+    },
+    {
+      "ar": "بَعْد عَشْر دَقَائِق، فُتِحَ البَاب. نَظَرَتِ الجَارَة إِلَى الطَّبَق بِدَهْشَة. كَانَتِ الجَارَة مُتْعَبَة، وَفِي يَدِهَا طِفْل نَائِم، وَعَلَى وَجْهِهَا تَعَب كَبِير. قَالَتْ: «سَامِحِينِي، كُنْتُ فِي العَمَل حَتَّى المَغْرِب، وَلَيْسَ عِنْدِي طَعَام.»",
+      "en": "After ten minutes, the door opened. The neighbor looked at the bowl in surprise. She was tired, a sleeping child in her arms, and great tiredness on her face. She said: \"Forgive me, I was at work until sunset, and I have no food.\""
+    },
+    {
+      "ar": "ابْتَسَمَتْ هُدَى وَقَالَتْ: «لِهَذَا وَضَعْتُ الطَّبَق الثَّالِث. كَانَتْ أُمِّي تَقُول: عَلَى كُلّ مَائِدَة مَكَان لِضَيْف لَا نَعْرِفُه.» فِي تِلْك اللَّيْلَة، أَكَلَتِ الجَارَة مَعَ العَائِلَة، وَضَحِكَتَا كَثِيرًا.",
+      "en": "Huda smiled and said: \"That is why I put out the third bowl. My mother used to say: at every table there is a place for a guest we do not know.\" That night, the neighbor ate with the family, and the two women laughed a lot."
+    }
+  ],
+  "vocab": [
+    { "id": "table", "ar": "مَائِدَة", "en": "dining table", "exampleAr": "المَائِدَة كَبِيرَة.", "exampleEn": "The dining table is big." },
+    { "id": "soup", "ar": "حَسَاء", "en": "soup", "exampleAr": "الحَسَاء سَاخِن وَلَذِيذ.", "exampleEn": "The soup is hot and delicious." },
+    { "id": "dish", "ar": "طَبَق", "en": "dish / bowl", "exampleAr": "الطَّبَق عَلَى الطَّاوِلَة.", "exampleEn": "The dish is on the table." },
+    { "id": "knock", "ar": "طَرَقَ", "en": "knocked", "exampleAr": "طَرَقَ الوَلَد البَاب.", "exampleEn": "The boy knocked on the door." },
+    { "id": "patience", "ar": "صَبْر", "en": "patience", "exampleAr": "تَعَلَّمْتُ القِرَاءَة بِصَبْر.", "exampleEn": "I learned reading with patience." }
+  ],
+  "comprehension": [
+    {
+      "id": "why-stairs",
+      "promptAr": "مَاذَا فَعَلَتْ هُدَى عَلَى السُّلَّم؟",
+      "promptEn": "What did Huda do on the stairs?",
+      "options": ["جَلَسَتْ وَانْتَظَرَتْ", "نَامَتْ", "أَكَلَتِ الحَسَاء"],
+      "answerIndex": 0,
+      "evidence": "جَلَسَتْ هُدَى عَلَى السُّلَّم وَانْتَظَرَتْ"
+    },
+    {
+      "id": "mother-said",
+      "promptAr": "مَاذَا كَانَتْ تَقُول أُمّ هُدَى؟",
+      "promptEn": "What did Huda's mother used to say?",
+      "options": ["عَلَى كُلّ مَائِدَة مَكَان لِضَيْف", "لَا تَفْتَحِي البَاب", "الحَسَاء أَحْسَن طَعَام"],
+      "answerIndex": 0,
+      "evidence": "عَلَى كُلّ مَائِدَة مَكَان لِضَيْف لَا نَعْرِفُه"
+    }
+  ],
+  "exercises": {
+    "fact": {
+      "promptAr": "كَمْ طَبَقًا كَانَ عَلَى المَائِدَة؟",
+      "promptEn": "How many bowls were on the table?",
+      "accepted": ["ثَلَاثَة أَطْبَاق", "ثَلَاثَة", "3"],
+      "display": "ثَلَاثَة أَطْبَاق",
+      "evidence": "ثَلَاثَة أَطْبَاق"
+    },
+    "open": {
+      "promptAr": "مَاذَا أَفْعَل لِجَارِي الجَدِيد؟",
+      "promptEn": "What do I do for my new neighbor?",
+      "exampleAr": "أُعْطِيه طَعَامًا وَأَقُول لَهُ: أَهْلًا وَسَهْلًا.",
+      "exampleEn": "I give him food and say to him: welcome."
+    }
+  }
+}

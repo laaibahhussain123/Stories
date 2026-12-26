@@ -1,0 +1,64 @@
+{
+  "id": "the-vase",
+  "order": 13,
+  "theme": "choice",
+  "title": { "ar": "المَزْهَرِيَّة", "en": "The Vase" },
+  "paragraphs": [
+    {
+      "ar": "[[fell|سَقَطَتِ]] المَزْهَرِيَّة الزَّرْقَاء عَلَى الأَرْض، وَانْكَسَرَتْ إِلَى عَشْر [[pieces|قِطَع]]! كَانَتْ هَذِه أَجْمَل مَزْهَرِيَّة فِي بَيْت الجَدَّة، وَكَانَ البَيْت هَادِئًا. لَمْ يَكُنْ فِي الغُرْفَة إِلَّا مَازِن وَالقِطّ.",
+      "en": "The blue vase fell to the floor and broke into ten pieces! It was the most beautiful vase in Grandmother's house, and the house was quiet. There was no one in the room except Mazin and the cat."
+    },
+    {
+      "ar": "فَكَّرَ مَازِن: «أَسْتَطِيع أَنْ أَقُول إِنَّ القِطّ فَعَلَ ذَلِك.» لَكِنَّ القِطّ نَظَرَ إِلَيْهِ بِعَيْنَيْن حَزِينَتَيْن. جَلَسَ مَازِن عَلَى الأَرْض وَجَمَعَ القِطَع بِبُطْء.",
+      "en": "Mazin thought: \"I can say that the cat did it.\" But the cat looked at him with sad eyes. Mazin sat on the floor and slowly gathered the pieces."
+    },
+    {
+      "ar": "جَاءَتِ [[grandma|الجَدَّة]]. قَالَ مَازِن بِصَوْت يَرْتَجِف وَعَيْنَاهُ مَلِيئَتَان بِالدُّمُوع: «يَا جَدَّتِي، أَنَا [[broke|كَسَرْتُ]] المَزْهَرِيَّة. أَنَا آسِف جِدًّا.» نَظَرَتِ الجَدَّة إِلَى القِطَع وَسَكَتَتْ طَوِيلًا.",
+      "en": "Grandmother came. Mazin said in a trembling voice, his eyes full of tears: \"Grandmother, I broke the vase. I am very sorry.\" Grandmother looked at the pieces and was silent for a long time."
+    },
+    {
+      "ar": "ثُمَّ ضَحِكَتْ وَقَالَتْ: «مُنْذُ سَنَوَات أُرِيد أَنْ أَتَخَلَّص مِنْ هَذِه المَزْهَرِيَّة، وَلَمْ أَجِد طَرِيقَة! لَكِنَّ الأَهَمّ أَنَّكَ قُلْتَ [[truth|الحَقِيقَة]].» فَرِحَ مَازِن، وَمَوَّأَ القِطّ كَأَنَّهُ يَقُول شُكْرًا. قَالَتِ الجَدَّة: «تَعَالَ، نَشْرَب شَايًا.» وَأَخَذَتْ يَدَهُ بِحَنَان.",
+      "en": "Then she laughed and said: \"For years I have wanted to get rid of this vase, and I never found a way! But the most important thing is that you told the truth.\" Mazin was happy, and the cat meowed as if saying thanks. Grandmother said: \"Come, let's drink some tea.\" And she took his hand tenderly."
+    }
+  ],
+  "vocab": [
+    { "id": "fell", "ar": "سَقَطَ", "en": "fell", "exampleAr": "سَقَطَ الكِتَاب مِنَ الطَّاوِلَة.", "exampleEn": "The book fell from the table." },
+    { "id": "pieces", "ar": "قِطْعَة", "en": "piece", "exampleAr": "أَكَلْتُ قِطْعَة كَعْك.", "exampleEn": "I ate a piece of cake." },
+    { "id": "grandma", "ar": "جَدَّة", "en": "grandmother", "exampleAr": "جَدَّتِي تَطْبُخ جَيِّدًا.", "exampleEn": "My grandmother cooks well." },
+    { "id": "broke", "ar": "كَسَرَ", "en": "broke", "exampleAr": "كَسَرَ الوَلَد النَّافِذَة.", "exampleEn": "The boy broke the window." },
+    { "id": "truth", "ar": "حَقِيقَة", "en": "truth", "exampleAr": "قُلِ الحَقِيقَة دَائِمًا.", "exampleEn": "Always tell the truth." }
+  ],
+  "comprehension": [
+    {
+      "id": "who-in-room",
+      "promptAr": "مَنْ كَانَ فِي الغُرْفَة؟",
+      "promptEn": "Who was in the room?",
+      "options": ["مَازِن وَالقِطّ", "مَازِن وَالجَدَّة", "مَازِن وَأُمُّه"],
+      "answerIndex": 0,
+      "evidence": "لَمْ يَكُنْ فِي الغُرْفَة إِلَّا مَازِن وَالقِطّ"
+    },
+    {
+      "id": "why-laugh",
+      "promptAr": "لِمَاذَا ضَحِكَتِ الجَدَّة؟",
+      "promptEn": "Why did Grandmother laugh?",
+      "options": ["لِأَنَّهَا أَرَادَتِ التَّخَلُّص مِنَ المَزْهَرِيَّة", "لِأَنَّ القِطّ رَقَصَ", "لِأَنَّهَا غَاضِبَة"],
+      "answerIndex": 0,
+      "evidence": "أُرِيد أَنْ أَتَخَلَّص مِنْ هَذِه المَزْهَرِيَّة"
+    }
+  ],
+  "exercises": {
+    "fact": {
+      "promptAr": "مَا لَوْن المَزْهَرِيَّة؟",
+      "promptEn": "What color was the vase?",
+      "accepted": ["زَرْقَاء", "المَزْهَرِيَّة زَرْقَاء", "المَزْهَرِيَّة الزَّرْقَاء", "أَزْرَق"],
+      "display": "زَرْقَاء",
+      "evidence": "المَزْهَرِيَّة الزَّرْقَاء"
+    },
+    "open": {
+      "promptAr": "مَاذَا أَفْعَل إِذَا كَسَرْتُ شَيْئًا؟",
+      "promptEn": "What do I do if I break something?",
+      "exampleAr": "أَقُول الحَقِيقَة وَأَعْتَذِر.",
+      "exampleEn": "I tell the truth and apologize."
+    }
+  }
+}

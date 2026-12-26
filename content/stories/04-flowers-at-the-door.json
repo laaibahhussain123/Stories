@@ -1,0 +1,64 @@
+{
+  "id": "flowers-at-the-door",
+  "order": 4,
+  "theme": "mystery",
+  "title": { "ar": "الزُّهُور عَلَى البَاب", "en": "Flowers at the Door" },
+  "paragraphs": [
+    {
+      "ar": "كُلَّ يَوْم جُمُعَة، تَجِد مَرْيَم [[bouquet|بَاقَة]] زُهُور صَغِيرَة [[infront|أَمَام]] بَابِهَا. الزُّهُور بَيْضَاء وَحَمْرَاء، وَرَائِحَتُهَا جَمِيلَة. لَا بِطَاقَة، وَلَا اسْم. مَنْ يَضَع هَذِه الزُّهُور؟",
+      "en": "Every Friday, Maryam finds a small bouquet of flowers in front of her door. The flowers are white and red, and smell lovely. No card, and no name. Who puts these flowers there?"
+    },
+    {
+      "ar": "ظَنَّتْ مَرْيَم أَنَّ جَارَهَا الشَّابّ يَضَعُهَا. سَأَلَتْهُ، فَضَحِكَ وَقَالَ: «أَنَا لَا أُحِبّ الزُّهُور!» لَمْ تَعْرِف مَرْيَم مَاذَا تَفْعَل، وَلَكِنَّهَا أَرَادَتْ أَنْ تَعْرِف السِّرّ.",
+      "en": "Maryam thought that her young neighbor was putting them there. She asked him, and he laughed and said: \"I don't even like flowers!\" Maryam did not know what to do, but she wanted to know the secret."
+    },
+    {
+      "ar": "فِي الجُمُعَة التَّالِيَة، [[hid|اخْتَبَأَتْ]] مَرْيَم خَلْف الشَّجَرَة وَانْتَظَرَتْ طَوِيلًا. كَانَ الجَوّ بَارِدًا. فِي الصَّبَاح البَاكِر، سَمِعَتْ خُطُوَات صَغِيرَة. ظَهَرَ طِفْل، وَوَضَعَ البَاقَة أَمَام البَاب بِهُدُوء!",
+      "en": "The next Friday, Maryam hid behind the tree and waited a long time. The weather was cold. In the early morning, she heard small footsteps. A child appeared and quietly put the bouquet in front of the door!"
+    },
+    {
+      "ar": "خَرَجَتْ مَرْيَم وَقَالَتْ: «آدَم؟!» كَانَ آدَم تِلْمِيذَهَا. قَالَ بِخَجَل: «هَذِه [[gift|هَدِيَّة]] لَكِ يَا مُعَلِّمَتِي. قَبْل شَهْر لَمْ أَكُنْ أَعْرِف القِرَاءَة، وَالآن أَقْرَأ قِصَّة كَامِلَة! الزُّهُور مِنْ [[garden|حَدِيقَة]] جَدَّتِي.» ابْتَسَمَتْ مَرْيَم، وَبَكَتْ قَلِيلًا.",
+      "en": "Maryam came out and said: \"Adam?!\" Adam was her student. He said shyly: \"This is a gift for you, my teacher. A month ago I did not know how to read, and now I read a whole story! The flowers are from my grandmother's garden.\" Maryam smiled, and cried a little."
+    }
+  ],
+  "vocab": [
+    { "id": "bouquet", "ar": "بَاقَة", "en": "bouquet", "exampleAr": "اِشْتَرَيْتُ بَاقَة وُرُود.", "exampleEn": "I bought a bouquet of roses." },
+    { "id": "infront", "ar": "أَمَام", "en": "in front of", "exampleAr": "السَّيَّارَة أَمَام البَيْت.", "exampleEn": "The car is in front of the house." },
+    { "id": "hid", "ar": "اخْتَبَأَ", "en": "hid", "exampleAr": "اخْتَبَأَ القِطّ تَحْتَ الطَّاوِلَة.", "exampleEn": "The cat hid under the table." },
+    { "id": "gift", "ar": "هَدِيَّة", "en": "gift", "exampleAr": "هَذِه هَدِيَّة لِأُمِّي.", "exampleEn": "This is a gift for my mother." },
+    { "id": "garden", "ar": "حَدِيقَة", "en": "garden", "exampleAr": "نَلْعَب فِي الحَدِيقَة.", "exampleEn": "We play in the garden." }
+  ],
+  "comprehension": [
+    {
+      "id": "where-hid",
+      "promptAr": "أَيْنَ اخْتَبَأَتْ مَرْيَم؟",
+      "promptEn": "Where did Maryam hide?",
+      "options": ["خَلْف الشَّجَرَة", "تَحْت السَّرِير", "فِي المَطْبَخ"],
+      "answerIndex": 0,
+      "evidence": "اخْتَبَأَتْ مَرْيَم خَلْف الشَّجَرَة"
+    },
+    {
+      "id": "who-put",
+      "promptAr": "مَنْ وَضَعَ الزُّهُور؟",
+      "promptEn": "Who put the flowers there?",
+      "options": ["آدَم، تِلْمِيذ مَرْيَم", "جَار مَرْيَم", "أُمّ مَرْيَم"],
+      "answerIndex": 0,
+      "evidence": "كَانَ آدَم تِلْمِيذَهَا"
+    }
+  ],
+  "exercises": {
+    "fact": {
+      "promptAr": "مِنْ أَيْنَ جَاءَتِ الزُّهُور؟",
+      "promptEn": "Where did the flowers come from?",
+      "accepted": ["مِنْ حَدِيقَة جَدَّتِي", "حَدِيقَة جَدَّتِي", "مِنْ حَدِيقَة جَدَّة آدَم", "حَدِيقَة الجَدَّة", "مِنَ الحَدِيقَة"],
+      "display": "مِنْ حَدِيقَة جَدَّتِي",
+      "evidence": "مِنْ حَدِيقَة جَدَّتِي"
+    },
+    "open": {
+      "promptAr": "كَيْفَ أَشْكُر شَخْصًا طَيِّبًا؟",
+      "promptEn": "How do I thank a kind person?",
+      "exampleAr": "أَكْتُب لَهُ بِطَاقَة جَمِيلَة.",
+      "exampleEn": "I write him a beautiful card."
+    }
+  }
+}

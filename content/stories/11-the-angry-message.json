@@ -1,0 +1,64 @@
+{
+  "id": "the-angry-message",
+  "order": 11,
+  "theme": "choice",
+  "title": { "ar": "الرِّسَالَة الغَاضِبَة", "en": "The Angry Message" },
+  "paragraphs": [
+    {
+      "ar": "كَتَبَتْ هَنَاء [[message|رِسَالَة]] [[angry|غَاضِبَة]] جِدًّا. كَانَتْ وَاقِفَة فِي المَطْبَخ، وَكَانَ إِصْبَعُهَا عَلَى زِرّ الإِرْسَال، لَكِنَّهَا لَمْ تَضْغَط عَلَيْه. لِمَاذَا؟",
+      "en": "Hana wrote a very angry message. She was standing in the kitchen, and her finger was on the send button, but she did not press it. Why?"
+    },
+    {
+      "ar": "نَسِيَتْ صَدِيقَتُهَا سُعَاد عِيد مِيلَادِهَا، هَكَذَا ظَنَّتْ هَنَاء. كَتَبَتْ خَمْس جُمَل قَاسِيَة. ثُمَّ وَضَعَتِ الهَاتِف، وَشَرِبَتْ كُوبَ مَاء، وَخَرَجَتْ تَمْشِي فِي الحَيّ. وَكَانَ الجَوّ جَمِيلًا وَالنَّاس سُعَدَاء.",
+      "en": "Her friend Suad had forgotten her birthday, or so Hana thought. She wrote five harsh sentences. Then she put the phone down, drank a glass of water, and went out walking in the neighborhood. The weather was lovely and people were happy."
+    },
+    {
+      "ar": "بَعْد سَاعَة، رَجَعَتْ وَجَلَسَتْ عَلَى الكُرْسِيّ وَفَكَّرَتْ. ثُمَّ قَرَأَتِ الرِّسَالَة مِنْ جَدِيد. قَالَتْ: «هَذِه الكَلِمَات لَيْسَتْ أَنَا!» ثُمَّ [[delete|حَذَفَتْ]] الرِّسَالَة وَكَتَبَتْ وَاحِدَة قَصِيرَة: «يَا سُعَاد، أَنَا حَزِينَة قَلِيلًا اليَوْم. هَلْ نَتَكَلَّم؟»",
+      "en": "An hour later, she came back, sat on the chair and thought. Then she read the message again. She said: \"These words are not me!\" Then she deleted the message and wrote a short one: \"Suad, I am a little sad today. Shall we talk?\""
+    },
+    {
+      "ar": "قَبْل أَنْ تُرْسِلَهَا، رَنَّ جَرَس البَاب. كَانَتْ سُعَاد أَمَام البَاب وَمَعَهَا [[cake|كَعْكَة]] كَبِيرَة وَصَدِيقَات كَثِيرَات! صَرَخْنَ: «[[surprise|مُفَاجَأَة]]!» ضَحِكَتْ هَنَاء وَقَالَتْ: «الحَمْد لِلَّه أَنِّي لَمْ أُرْسِل تِلْك الرِّسَالَة!»",
+      "en": "Before she could send it, the doorbell rang. Suad was at the door with a big cake and many friends! They shouted: \"Surprise!\" Hana laughed and said: \"Thank God I did not send that message!\""
+    }
+  ],
+  "vocab": [
+    { "id": "message", "ar": "رِسَالَة", "en": "message / letter", "exampleAr": "وَصَلَتْنِي رِسَالَة مِنْ صَدِيقِي.", "exampleEn": "A message arrived from my friend." },
+    { "id": "angry", "ar": "غَاضِب", "en": "angry", "exampleAr": "الأَب غَاضِب اليَوْم.", "exampleEn": "The father is angry today." },
+    { "id": "delete", "ar": "حَذَفَ", "en": "deleted", "exampleAr": "حَذَفْتُ الصُّورَة.", "exampleEn": "I deleted the picture." },
+    { "id": "cake", "ar": "كَعْكَة", "en": "cake", "exampleAr": "الكَعْكَة لَذِيذَة.", "exampleEn": "The cake is delicious." },
+    { "id": "surprise", "ar": "مُفَاجَأَة", "en": "surprise", "exampleAr": "هَذِه مُفَاجَأَة جَمِيلَة!", "exampleEn": "This is a lovely surprise!" }
+  ],
+  "comprehension": [
+    {
+      "id": "why-not-send",
+      "promptAr": "مَاذَا فَعَلَتْ هَنَاء بَعْد المَشْي؟",
+      "promptEn": "What did Hana do after the walk?",
+      "options": ["قَرَأَتِ الرِّسَالَة مِنْ جَدِيد", "نَامَتْ", "اتَّصَلَتْ بِسُعَاد"],
+      "answerIndex": 0,
+      "evidence": "قَرَأَتِ الرِّسَالَة مِنْ جَدِيد"
+    },
+    {
+      "id": "what-with-suad",
+      "promptAr": "مَاذَا كَانَ مَعَ سُعَاد؟",
+      "promptEn": "What did Suad have with her?",
+      "options": ["كَعْكَة كَبِيرَة", "وَرْدَة", "كِتَاب"],
+      "answerIndex": 0,
+      "evidence": "مَعَهَا كَعْكَة كَبِيرَة"
+    }
+  ],
+  "exercises": {
+    "fact": {
+      "promptAr": "مَا اسْم صَدِيقَة هَنَاء؟",
+      "promptEn": "What is the name of Hana's friend?",
+      "accepted": ["سُعَاد", "اسْمُهَا سُعَاد"],
+      "display": "سُعَاد",
+      "evidence": "صَدِيقَتُهَا سُعَاد"
+    },
+    "open": {
+      "promptAr": "مَاذَا أَفْعَل عِنْدَمَا أَغْضَب؟",
+      "promptEn": "What do I do when I get angry?",
+      "exampleAr": "أَمْشِي قَلِيلًا وَأَشْرَب المَاء.",
+      "exampleEn": "I walk a little and drink water."
+    }
+  }
+}

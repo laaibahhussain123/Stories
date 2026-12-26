@@ -1,0 +1,64 @@
+{
+  "id": "the-suitcase-at-the-station",
+  "order": 12,
+  "theme": "mystery",
+  "title": { "ar": "الحَقِيبَة فِي المَحَطَّة", "en": "The Suitcase at the Station" },
+  "paragraphs": [
+    {
+      "ar": "كُلّ مَسَاء، يُنَظِّف عَمّ حَسَن [[station|المَحَطَّة]]. فِي لَيْلَة بَارِدَة، وَجَدَ [[suitcase|حَقِيبَة]] حَمْرَاء عَلَى المَقْعَد. وَفَجْأَة، سَمِعَ مِنْهَا صَوْت [[bell|أَجْرَاس]] صَغِيرَة!",
+      "en": "Every evening, Uncle Hassan cleans the station. On a cold night, he found a red suitcase on the bench. Suddenly, he heard the sound of small bells coming from it!"
+    },
+    {
+      "ar": "سَأَلَ عَمّ حَسَن النَّاس: «هَلْ هَذِه حَقِيبَتُكُمْ؟» لَكِنَّ المَحَطَّة كَانَتْ شِبْه فَارِغَة. انْتَظَرَ سَاعَة، ثُمَّ فَتَحَ الحَقِيبَة بِحَذَر. كَانَتْ مَلِيئَة بِ[[toy|دُمًى]] صُوفِيَّة صَغِيرَة، وَفِي كُلّ دُمْيَة جَرَس! وَوَجَدَ وَرَقَة: «لِأَطْفَال المُسْتَشْفَى».",
+      "en": "Uncle Hassan asked people: \"Is this your suitcase?\" But the station was almost empty. He waited an hour, then opened the suitcase carefully. It was full of small woolen toys, and every toy had a bell! And he found a note: \"For the children of the hospital.\""
+    },
+    {
+      "ar": "بَعْد قَلِيل، رَكَضَتْ سَيِّدَة عَجُوز إِلَى المَحَطَّة وَهِيَ تَبْكِي: «حَقِيبَتِي! الدُّمَى!» أَعْطَاهَا عَمّ حَسَن الحَقِيبَة. قَالَتْ: «أَصْنَع دُمْيَة وَاحِدَة كُلَّ لَيْلَة. غَدًا أَذْهَب بِهَا إِلَى [[hospital|المُسْتَشْفَى]].»",
+      "en": "Soon after, an old lady ran to the station, crying: \"My suitcase! The toys!\" Uncle Hassan gave her the suitcase. She said: \"I make one toy every night. Tomorrow I am taking them to the hospital.\""
+    },
+    {
+      "ar": "ابْتَسَمَ عَمّ حَسَن وَقَالَ: «غَدًا إِجَازَتِي. هَلْ أَحْمِل الحَقِيبَة مَعَكِ؟» فِي الصَّبَاح، سَمِعَ الأَطْفَال أَصْوَات الأَجْرَاس، وَضَحِكُوا كُلُّهُم، وَضَحِكَ عَمّ حَسَن أَكْثَر مِنْهُم.",
+      "en": "Uncle Hassan smiled and said: \"Tomorrow is my day off. Shall I carry the suitcase with you?\" In the morning, the children heard the sounds of the bells and all laughed, and Uncle Hassan laughed more than any of them."
+    }
+  ],
+  "vocab": [
+    { "id": "station", "ar": "مَحَطَّة", "en": "station", "exampleAr": "نَنْتَظِر القِطَار فِي المَحَطَّة.", "exampleEn": "We wait for the train at the station." },
+    { "id": "suitcase", "ar": "حَقِيبَة", "en": "suitcase / bag", "exampleAr": "حَقِيبَتِي ثَقِيلَة.", "exampleEn": "My bag is heavy." },
+    { "id": "bell", "ar": "جَرَس", "en": "bell", "exampleAr": "سَمِعْتُ جَرَس البَاب.", "exampleEn": "I heard the doorbell." },
+    { "id": "toy", "ar": "دُمْيَة", "en": "toy / doll", "exampleAr": "البِنْت تَلْعَب بِدُمْيَة.", "exampleEn": "The girl plays with a doll." },
+    { "id": "hospital", "ar": "مُسْتَشْفَى", "en": "hospital", "exampleAr": "المُسْتَشْفَى قَرِيب مِنْ هُنَا.", "exampleEn": "The hospital is close to here." }
+  ],
+  "comprehension": [
+    {
+      "id": "what-inside",
+      "promptAr": "مَاذَا كَانَ فِي الحَقِيبَة؟",
+      "promptEn": "What was in the suitcase?",
+      "options": ["دُمًى صُوفِيَّة", "كُتُب", "طَعَام"],
+      "answerIndex": 0,
+      "evidence": "مَلِيئَة بِدُمًى صُوفِيَّة صَغِيرَة"
+    },
+    {
+      "id": "for-whom",
+      "promptAr": "لِمَنْ كَانَتِ الدُّمَى؟",
+      "promptEn": "Who were the toys for?",
+      "options": ["لِأَطْفَال المُسْتَشْفَى", "لِأَطْفَال الحَيّ", "لِعَمّ حَسَن"],
+      "answerIndex": 0,
+      "evidence": "لِأَطْفَال المُسْتَشْفَى"
+    }
+  ],
+  "exercises": {
+    "fact": {
+      "promptAr": "مَا لَوْن الحَقِيبَة؟",
+      "promptEn": "What color was the suitcase?",
+      "accepted": ["حَمْرَاء", "الحَقِيبَة حَمْرَاء", "حَقِيبَة حَمْرَاء", "أَحْمَر"],
+      "display": "حَمْرَاء",
+      "evidence": "حَقِيبَة حَمْرَاء"
+    },
+    "open": {
+      "promptAr": "مَاذَا أُحِبّ أَنْ أَصْنَع بِيَدِي؟",
+      "promptEn": "What do I like to make with my hands?",
+      "exampleAr": "أُحِبّ أَنْ أَصْنَع كَعْكَة.",
+      "exampleEn": "I like to make a cake."
+    }
+  }
+}

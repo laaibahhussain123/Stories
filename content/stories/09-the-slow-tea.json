@@ -1,0 +1,64 @@
+{
+  "id": "the-slow-tea",
+  "order": 9,
+  "theme": "kindness",
+  "title": { "ar": "الشَّاي البَطِيء", "en": "The Slow Tea" },
+  "paragraphs": [
+    {
+      "ar": "كُلَّ مَسَاء، وَالشَّمْس تَغِيب، يَصْنَع الجَدّ الشَّاي [[slowly|بِبُطْء]] شَدِيد. وَحَفِيدُه زَيْد لَا يُحِبّ الانْتِظَار!",
+      "en": "Every evening, as the sun sets, the grandfather makes tea very slowly. And his grandson Zaid does not like waiting!"
+    },
+    {
+      "ar": "قَالَ زَيْد: «يَا جَدِّي، لِمَاذَا لَا نَشْرَب الشَّاي الآن؟» ابْتَسَمَ الجَدّ: «اِصْبِرْ. الأَشْيَاء الجَمِيلَة تَحْتَاج إِلَى [[time|وَقْت]].» جَلَسَ زَيْد وَهُوَ يَنْظُر إِلَى السَّاعَة وَيَقُول لِنَفْسِهِ: «الجَدّ بَطِيء جِدًّا!»",
+      "en": "Zaid said: \"Grandpa, why don't we drink the tea now?\" The grandfather smiled: \"Be patient. Beautiful things need time.\" Zaid sat down, looking at the clock and telling himself: \"Grandpa is so slow!\""
+    },
+    {
+      "ar": "ثُمَّ وَضَعَ الجَدّ يَدَهُ عَلَى كَتِف زَيْد وَأَخَذَهُ إِلَى [[balcony|الشُّرْفَة]]. فِي صُنْدُوق صَغِير، كَانَتْ هُنَاكَ أَوْرَاق خَضْرَاء جَدِيدَة! قَالَ الجَدّ: «هَلْ تَتَذَكَّر؟ قَبْل أُسْبُوعَيْن، وَضَعْنَا هُنَا [[seed|بُذُورًا]] صَغِيرَة.»",
+      "en": "Then the grandfather put his hand on Zaid's shoulder and took him to the balcony. In a small box, there were new green leaves! The grandfather said: \"Do you remember? Two weeks ago, we put small seeds here.\""
+    },
+    {
+      "ar": "فَتَحَ زَيْد عَيْنَيْهِ: «[[mint|نَعْنَاع]]!» قَطَفَ الجَدّ ثَلَاث وَرَقَات وَوَضَعَهَا فِي الإِبْرِيق. فِي تِلْكَ اللَّيْلَة، شَرِبَا أَلَذّ شَاي فِي حَيَاتِهِمَا. قَالَ زَيْد: «هَلْ نَصْنَع غَدًا شَايًا آخَر، يَا جَدِّي؟» ضَحِكَ الجَدّ: «نَعَم، لَكِنْ بِبُطْء!»",
+      "en": "Zaid opened his eyes wide: \"Mint!\" The grandfather picked three leaves and put them in the teapot. That night, they drank the most delicious tea of their lives. Zaid said: \"Shall we make another tea tomorrow, Grandpa?\" The grandfather laughed: \"Yes, but slowly!\""
+    }
+  ],
+  "vocab": [
+    { "id": "slowly", "ar": "بِبُطْء", "en": "slowly", "exampleAr": "اِمْشِ بِبُطْء، مِنْ فَضْلِك.", "exampleEn": "Walk slowly, please." },
+    { "id": "time", "ar": "وَقْت", "en": "time", "exampleAr": "لَيْسَ عِنْدِي وَقْت اليَوْم.", "exampleEn": "I don't have time today." },
+    { "id": "balcony", "ar": "شُرْفَة", "en": "balcony", "exampleAr": "نَشْرَب القَهْوَة عَلَى الشُّرْفَة.", "exampleEn": "We drink coffee on the balcony." },
+    { "id": "seed", "ar": "بَذْرَة", "en": "seed", "exampleAr": "البَذْرَة صَغِيرَة جِدًّا.", "exampleEn": "The seed is very small." },
+    { "id": "mint", "ar": "نَعْنَاع", "en": "mint", "exampleAr": "أُحِبّ الشَّاي بِالنَّعْنَاع.", "exampleEn": "I like tea with mint." }
+  ],
+  "comprehension": [
+    {
+      "id": "found-balcony",
+      "promptAr": "مَاذَا وَجَدَ زَيْد عَلَى الشُّرْفَة؟",
+      "promptEn": "What did Zaid find on the balcony?",
+      "options": ["أَوْرَاقًا خَضْرَاء", "سَمَكَة", "كِتَابًا قَدِيمًا"],
+      "answerIndex": 0,
+      "evidence": "أَوْرَاق خَضْرَاء جَدِيدَة"
+    },
+    {
+      "id": "how-many-leaves",
+      "promptAr": "كَمْ وَرَقَة قَطَفَ الجَدّ؟",
+      "promptEn": "How many leaves did the grandfather pick?",
+      "options": ["ثَلَاث وَرَقَات", "وَرَقَة وَاحِدَة", "عَشْر وَرَقَات"],
+      "answerIndex": 0,
+      "evidence": "قَطَفَ الجَدّ ثَلَاث وَرَقَات"
+    }
+  ],
+  "exercises": {
+    "fact": {
+      "promptAr": "مَاذَا وَضَعَ الجَدّ وَزَيْد عَلَى الشُّرْفَة قَبْل أُسْبُوعَيْن؟",
+      "promptEn": "What did the grandfather and Zaid put on the balcony two weeks ago?",
+      "accepted": ["بُذُورًا صَغِيرَة", "بُذُورًا", "بُذُور", "بُذُور صَغِيرَة"],
+      "display": "بُذُورًا صَغِيرَة",
+      "evidence": "بُذُورًا صَغِيرَة"
+    },
+    "open": {
+      "promptAr": "مَا الشَّيْء الجَمِيل الَّذِي يَحْتَاج إِلَى وَقْت؟",
+      "promptEn": "What beautiful thing needs time?",
+      "exampleAr": "الشَّجَرَة الكَبِيرَة تَبْدَأ مِنْ بَذْرَة صَغِيرَة.",
+      "exampleEn": "The big tree starts from a small seed."
+    }
+  }
+}

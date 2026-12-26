@@ -1,0 +1,32 @@
+{
+  "name": "kahani-arabic-reader",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "npm run validate:content && next build",
+    "start": "next start",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "gen:vapid": "tsx scripts/gen-vapid.ts"
+  },
+  "dependencies": {
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.1",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "web-push": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
