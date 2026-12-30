@@ -2,6 +2,7 @@
   "id": "the-missing-loaf",
   "order": 1,
   "theme": "mystery",
+  "visual": { "palette": "apricot-dawn", "cover": "/covers/the-missing-loaf.svg", "coverAlt": "A hot loaf with rising steam on a bakery windowsill as the sun comes up behind rooftops" },
   "title": {
     "ar": "الرَّغِيف المَفْقُود",
     "en": "The Missing Loaf"

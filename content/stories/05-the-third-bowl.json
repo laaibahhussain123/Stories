@@ -2,6 +2,7 @@
   "id": "the-third-bowl",
   "order": 5,
   "theme": "kindness",
+  "visual": { "palette": "rose-clay" },
   "title": {
     "ar": "الطَّبَق الثَّالِث",
     "en": "The Third Bowl"

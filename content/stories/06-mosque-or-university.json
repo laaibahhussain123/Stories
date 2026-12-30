@@ -2,6 +2,7 @@
   "id": "mosque-or-university",
   "order": 6,
   "theme": "funny",
+  "visual": { "palette": "lavender-sun", "cover": "/covers/mosque-or-university.svg", "coverAlt": "A yellow taxi hurrying past a minaret and a domed university building" },
   "title": {
     "ar": "الجَامِع أَمِ الجَامِعَة؟",
     "en": "The Mosque or the University?"

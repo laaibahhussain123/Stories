@@ -2,6 +2,7 @@
   "id": "the-cats-resignation",
   "order": 10,
   "theme": "funny",
+  "visual": { "palette": "lavender-sun" },
   "title": {
     "ar": "اسْتِقَالَة القِطَّة",
     "en": "The Cat's Resignation"

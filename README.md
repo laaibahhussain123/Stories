@@ -37,6 +37,26 @@ Everything the app shows is prepared ahead of time and saved in the story file, 
 - `exercises`: the typed/spoken fact and one-sentence questions (kept inside the Comprehension test).
 - The pronunciation test is derived from the story (five featured words and one short phrase), so it needs no extra content.
 
+## Story look: palette and cover (no code changes per story)
+
+Every story uses the same Today card, Reader, Archive and test screens. What changes is one optional block in the story's JSON:
+
+```json
+"visual": {
+  "palette": "sage-garden",
+  "cover": "/covers/the-slow-tea.svg",
+  "coverAlt": "A teapot and a box of young mint leaves on a balcony at sunset"
+}
+```
+
+- `palette` is one of: `lavender-sun`, `midnight-silver`, `apricot-dawn`, `rose-clay`, `ocean-teal`, `sage-garden` (plus `neutral`, the fallback). It changes the page background, the header and cover, the primary button, the featured-word highlight and the bottom tabs. Pick by what happens in the story; `mood` in `src/lib/palettes.ts` says when each fits.
+- `cover` is optional: a file in `public/covers/` (svg, png, jpg or webp, about 640 x 400, transparent or plain background so the palette shows through). `coverAlt` is required with it, and describes the picture for screen readers.
+- No `cover`, or a file that is missing or fails to load: the app draws a text cover (pattern, icon, Arabic title) in the palette. No `visual` at all: neutral palette and a text cover.
+- To add a story: create `content/stories/NN-slug.json` with a `visual` block. Add the picture to `public/covers/` whenever it is ready; nothing else changes.
+- A new palette is one entry in `src/lib/palettes.ts` (add its id to `PALETTE_IDS`). `npm test` checks the colour contrast of every palette, so a hard-to-read combination fails before it ships.
+
+Covers are plain SVG/PNG files served from the app. Nothing is generated at runtime and no service is called.
+
 ## Add a new batch of stories (no code changes)
 
 1. Copy any existing story file (e.g. `content/stories/14-the-secret-of-the-bread.json`) to `15-your-slug.json`.

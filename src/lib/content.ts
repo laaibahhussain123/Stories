@@ -5,6 +5,8 @@ import { resolveGlosses, checkGlossCoverage, type Glossary } from "./annotations
 
 export const STORIES_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "content", "stories");
 
+export const PUBLIC_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "public");
+
 export const GLOSSARY_FILE = path.join(/*turbopackIgnore: true*/ process.cwd(), "content", "glossary.json");
 
 function loadGlossary(file: string, errors: string[]): Glossary {
@@ -32,6 +34,8 @@ export function loadStoriesFromDir(dir: string = STORIES_DIR, glossaryFile?: str
   const stories: Story[] = [];
   const glossary = loadGlossary(glossaryFile ?? (dir === STORIES_DIR ? GLOSSARY_FILE : path.join(path.dirname(dir), "glossary.json")), errors);
 
+  const publicDir = dir === STORIES_DIR ? PUBLIC_DIR : path.join(path.dirname(path.dirname(dir)), "public");
+
   const files = fs
     .readdirSync(/*turbopackIgnore: true*/ dir)
     .filter((f) => f.endsWith(".json") && !f.startsWith("_"))
@@ -57,6 +61,12 @@ export function loadStoriesFromDir(dir: string = STORIES_DIR, glossaryFile?: str
     if (gaps.length) {
       errors.push(...gaps.map((g) => `${file}: ${g}`));
       continue;
+    }
+    // A cover that points at a missing file is dropped (text cover instead) and reported, never a broken image.
+    const cover = resolved.story.visual?.cover;
+    if (cover && !fs.existsSync(/*turbopackIgnore: true*/ path.join(publicDir, cover))) {
+      warnings.push(`${file}: cover "${cover}" not found in public/, using the text cover`);
+      resolved.story.visual = { ...resolved.story.visual, cover: undefined, coverAlt: undefined };
     }
     stories.push(resolved.story);
     warnings.push(...lintStory(resolved.story).map((w) => `${file}: ${w}`));

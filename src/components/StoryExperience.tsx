@@ -4,11 +4,14 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Story } from "@/lib/schema";
 import { recordQuizResult, useProgress, type QuizKind } from "@/lib/progress";
+import { coverInfo } from "@/lib/visual";
 import { Reader } from "./Reader";
+import { ThemeScope } from "./ThemeScope";
+import { TodayHome, type TodayIntro } from "./TodayHome";
 import { INITIAL_SHELL, QuizShell, tally, type ShellState } from "./quiz/QuizShell";
 import { compItems, pronItems, vocabItems } from "./quiz/Tests";
 
-type Phase = "read" | "practice" | QuizKind;
+type Phase = "home" | "read" | "practice" | QuizKind;
 
 const TESTS: { kind: QuizKind; title: string; blurb: string }[] = [
   { kind: "vocab", title: "Vocabulary test", blurb: "What the five words mean in the story, and how they are used." },
@@ -16,14 +19,30 @@ const TESTS: { kind: QuizKind; title: string; blurb: string }[] = [
   { kind: "pron", title: "Pronunciation test", blurb: "Listen, record yourself, play it back and compare." },
 ];
 
-export function StoryExperience({ story, heading }: { story: Story; heading: string }) {
-  const [phase, setPhase] = useState<Phase>("read");
+/**
+ * One experience for every story: cover card (Today only) → reader → practice → three tests.
+ * The look comes from the story's own `visual.palette`, so each story keeps its theme wherever it is opened.
+ */
+export function StoryExperience({ story, heading, intro }: { story: Story; heading: string; intro?: Omit<TodayIntro, "heading"> }) {
+  return (
+    <ThemeScope palette={story.visual?.palette}>
+      <Flow story={story} heading={heading} intro={intro} />
+    </ThemeScope>
+  );
+}
+
+function Flow({ story, heading, intro }: { story: Story; heading: string; intro?: Omit<TodayIntro, "heading"> }) {
+  const [phase, setPhase] = useState<Phase>(intro ? "home" : "read");
+  const cover = useMemo(() => coverInfo(story), [story]);
   const [shells, setShells] = useState<Record<QuizKind, ShellState>>({ vocab: INITIAL_SHELL, comp: INITIAL_SHELL, pron: INITIAL_SHELL });
   const progress = useProgress();
   const items = useMemo(() => ({ vocab: vocabItems(story), comp: compItems(story), pron: pronItems(story) }), [story]);
   const sp = progress.stories[story.id];
 
-  if (phase === "read") return <Reader story={story} heading={heading} onPractice={() => setPhase("practice")} />;
+  if (phase === "home" && intro) return <TodayHome cover={cover} intro={{ ...intro, heading }} onRead={() => setPhase("read")} />;
+
+  if (phase === "read")
+    return <Reader story={story} cover={cover} heading={heading} onPractice={() => setPhase("practice")} onBack={intro ? () => setPhase("home") : undefined} />;
 
   if (phase === "practice") {
     const missedHere = Object.values(progress.missed).filter((m) => m.storyId === story.id).length;
@@ -75,6 +94,7 @@ export function StoryExperience({ story, heading }: { story: Story; heading: str
     );
   }
 
+  if (phase === "home") return null; // only reachable without `intro`, which starts on "read"
   const kind = phase;
   const t = TESTS.find((x) => x.kind === kind)!;
   return (

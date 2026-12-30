@@ -2,6 +2,7 @@
   "id": "the-wallet",
   "order": 3,
   "theme": "choice",
+  "visual": { "palette": "ocean-teal" },
   "title": {
     "ar": "المَحْفَظَة",
     "en": "The Wallet"

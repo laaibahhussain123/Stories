@@ -2,6 +2,7 @@
   "id": "the-slow-tea",
   "order": 9,
   "theme": "kindness",
+  "visual": { "palette": "sage-garden" },
   "title": {
     "ar": "الشَّاي البَطِيء",
     "en": "The Slow Tea"

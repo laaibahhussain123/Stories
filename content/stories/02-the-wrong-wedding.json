@@ -2,6 +2,7 @@
   "id": "the-wrong-wedding",
   "order": 2,
   "theme": "funny",
+  "visual": { "palette": "rose-clay" },
   "title": {
     "ar": "الزَّفَاف الخَاطِئ",
     "en": "The Wrong Wedding"

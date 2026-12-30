@@ -2,6 +2,7 @@
   "id": "the-suitcase-at-the-station",
   "order": 12,
   "theme": "mystery",
+  "visual": { "palette": "midnight-silver", "cover": "/covers/the-suitcase-at-the-station.svg", "coverAlt": "A red suitcase with tiny bells on a station bench under a crescent moon, with a broom leaning beside it" },
   "title": {
     "ar": "الحَقِيبَة فِي المَحَطَّة",
     "en": "The Suitcase at the Station"

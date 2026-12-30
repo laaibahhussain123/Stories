@@ -2,6 +2,7 @@
   "id": "flowers-at-the-door",
   "order": 4,
   "theme": "mystery",
+  "visual": { "palette": "sage-garden" },
   "title": {
     "ar": "الزُّهُور عَلَى البَاب",
     "en": "Flowers at the Door"

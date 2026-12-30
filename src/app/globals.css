@@ -1,38 +1,50 @@
 /* Daily Arabic Story: a warm, paper-and-ink storybook look for adult learners.
    Arabic comes first: big type, generous line height, large tap targets, calm motion. */
+/* Defaults are the "neutral" palette (src/lib/palettes.ts). Each story's own palette overrides these variables
+   for the whole screen through <ThemeScope>, so every colour below is a variable. */
 :root {
-  --bg: #f6eedc;
-  --bg-2: #efe3c9;
-  --card: #fffaf0;
-  --ink: #2a2118;
-  --muted: #6a5d4d;
-  --line: #e2d4b8;
-  --teal: #0f5c5c;
+  --bg: #eef1f5;
+  --bg-2: #dfe5ec;
+  --head: #dde3ea;
+  --head-2: #c8d1dc;
+  --head-ink: #1b2531;
+  --card: #ffffff;
+  --ink: #18202a;
+  --muted: #4a5766;
+  --line: #d2d9e2;
+  --teal: #2c3e52; /* primary button, links, active tab */
   --teal-ink: #ffffff;
-  --accent: #b4451f; /* featured words: terracotta */
-  --accent-bg: #f8e2d5;
+  --accent: #7a3500; /* featured words */
+  --accent-bg: #ffe6c2;
+  --chip: #f4f6f9;
+  --chip-ink: #1b2531;
   --amber: #b86e00;
   --good: #1f6f3f;
   --good-bg: #e3f1e6;
   --bad: #a3321f;
   --bad-bg: #fbe6e0;
-  --shadow: 0 1px 0 rgba(60, 40, 10, 0.05), 0 6px 18px rgba(60, 40, 10, 0.07);
+  --shadow: 0 1px 0 rgba(20, 30, 50, 0.05), 0 6px 18px rgba(20, 30, 50, 0.08);
   --ar-font: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", "Traditional Arabic", serif;
   --ui-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 16px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #17120d;
-    --bg-2: #1f1912;
-    --card: #231c14;
-    --ink: #f3eadb;
-    --muted: #bcae98;
-    --line: #3a2f22;
-    --teal: #6fcfc3;
-    --teal-ink: #08201e;
-    --accent: #ff9a6b;
-    --accent-bg: #3d2417;
+    --bg: #12171e;
+    --bg-2: #19212b;
+    --head: #2a3644;
+    --head-2: #1f2a36;
+    --head-ink: #eef2f7;
+    --card: #1b232d;
+    --ink: #eef2f7;
+    --muted: #b4c0ce;
+    --line: #33404f;
+    --teal: #9fc3e8;
+    --teal-ink: #0c1620;
+    --accent: #ffc27a;
+    --accent-bg: #3f2c12;
+    --chip: #2a3644;
+    --chip-ink: #eef2f7;
     --amber: #f0b45a;
     --good: #7ad7a0;
     --good-bg: #17332a;
@@ -47,8 +59,9 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
-  background-image: radial-gradient(1200px 500px at 50% -120px, var(--bg-2), transparent 70%);
+  background-image: linear-gradient(180deg, var(--bg-2) 0, var(--bg) 460px);
   background-repeat: no-repeat;
+  min-height: 100dvh;
   color: var(--ink);
   font-family: var(--ui-font);
   font-size: 16px;
@@ -58,13 +71,12 @@ body {
 h1 { font-size: 1.55rem; margin: 0 0 12px; line-height: 1.25; }
 h2 { font-size: 1.2rem; margin: 0 0 8px; }
 a { color: var(--teal); }
-:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 
 /* ---------- Arabic text ---------- */
 .ar { font-family: var(--ar-font); line-height: 2.1; margin: 0.25rem 0; }
 .ar.big { font-size: 1.65rem; font-weight: 700; line-height: 2; }
-.ar.title { font-size: clamp(2rem, 8vw, 2.5rem); font-weight: 700; margin: 4px 0 4px; text-align: center; line-height: 1.8; }
-.story { margin: 14px 0 24px; }
+.story { margin: 10px 0 10px; }
 .para { margin-bottom: 6px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
 .para:last-child { border-bottom: 0; }
 .story-text { font-size: clamp(1.7rem, 6.6vw, 2.05rem); line-height: 2.35; text-align: right; word-spacing: 0.06em; }
@@ -91,15 +103,68 @@ a { color: var(--teal); }
 .legend-star { color: var(--accent); display: inline-flex; vertical-align: middle; }
 .legend { text-align: right; }
 
-.story-head { text-align: center; margin-top: 4px; }
-.theme-badge {
-  display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
-  background: var(--accent-bg); color: var(--accent); border: 2px solid color-mix(in srgb, var(--accent) 40%, transparent); margin-bottom: 6px;
+.reader-tools { margin: 2px 0 4px; }
+
+/* ---------- Story cover: one layout for every story, coloured by its palette ---------- */
+.scope { display: block; }
+.cover {
+  position: relative; overflow: hidden; isolation: isolate; border-radius: 26px; color: var(--head-ink);
+  background: linear-gradient(160deg, var(--head), var(--head-2)); box-shadow: var(--shadow);
 }
-.orn { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; color: var(--line); }
-.orn::before, .orn::after { content: ""; height: 1px; flex: 1; background: currentColor; }
-.orn span { width: 8px; height: 8px; transform: rotate(45deg); background: var(--accent); opacity: 0.7; }
-.reader-tools { margin-bottom: 4px; }
+.cover-pattern { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--head-ink); opacity: 0.09; z-index: -1; pointer-events: none; }
+.cover-top { display: flex; align-items: center; gap: 8px; }
+.cover-chip { background: var(--chip); color: var(--chip-ink); font-weight: 700; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; }
+.cover-back {
+  width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--chip); color: var(--chip-ink); font-size: 1.5rem; line-height: 1;
+  display: grid; place-items: center; cursor: pointer; padding: 0 0 3px;
+}
+.cover-art { display: block; }
+.cover-emblem { display: grid; place-items: center; border-radius: 50%; background: var(--chip); color: var(--chip-ink); }
+.cover .ar.cover-title { margin: 0; font-weight: 700; color: var(--head-ink); }
+.cover-sub { margin: 0; color: var(--head-ink); font-weight: 600; }
+
+.cover.hero { padding: 58px 18px 22px; text-align: center; }
+.cover.hero .cover-top { position: absolute; top: 14px; left: 14px; }
+.cover.hero .cover-art { width: 100%; height: auto; aspect-ratio: 8 / 5; max-height: 250px; object-fit: contain; margin: 0 auto 6px; }
+.cover.hero .cover-emblem { width: 96px; height: 96px; margin: 6px auto 10px; }
+.cover.hero .ar.cover-title { font-size: clamp(2.1rem, 9.5vw, 2.8rem); line-height: 1.7; text-align: center; }
+.cover.hero .cover-sub { font-size: 1rem; margin-top: 2px; }
+
+.cover.banner { display: grid; grid-template-columns: 116px 1fr; grid-template-areas: "top top" "art text"; gap: 10px 12px; align-items: center; padding: 12px 14px 14px; }
+.cover.banner .cover-top { grid-area: top; }
+.cover.banner .cover-art { grid-area: art; width: 116px; height: 84px; object-fit: cover; border-radius: 16px; background: linear-gradient(160deg, var(--head), var(--head-2)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--head-ink) 14%, transparent); }
+.cover.banner .cover-emblem { grid-area: art; width: 64px; height: 64px; justify-self: center; }
+.cover.banner .cover-text { grid-area: text; text-align: right; }
+.cover.banner .ar.cover-title { font-size: clamp(1.55rem, 6.6vw, 2rem); line-height: 1.75; text-align: right; }
+.cover.banner .cover-sub { text-align: right; font-size: 0.9rem; }
+
+.reading {
+  background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; padding: 12px 16px 8px; margin: 14px 0; box-shadow: var(--shadow);
+}
+.featured-strip { margin: 4px 0 16px; }
+.chips { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.feat-chip {
+  min-height: 46px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 16px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--accent); background: var(--accent-bg); color: var(--accent); font: inherit; font-weight: 700;
+}
+.feat-chip .ar { font-size: 1.3rem; line-height: 1.6; margin: 0; }
+
+.today-meta { display: flex; gap: 8px; margin: 14px 0 12px; }
+.btn.big { min-height: 58px; font-size: 1.05rem; border-radius: 18px; }
+.earlier { margin-top: 26px; }
+.earlier-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.earlier-item {
+  display: flex; gap: 12px; align-items: center; min-height: 72px; padding: 8px 12px 8px 8px; border-radius: 18px; text-decoration: none; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.earlier-item .ar { font-size: 1.3rem; line-height: 1.7; margin: 0; display: block; text-align: right; }
+.list-item .grow, .earlier-item .grow { text-align: right; }
+.chip-art {
+  position: relative; flex: none; width: 56px; height: 56px; border-radius: 16px; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(150deg, var(--head), var(--head-2)); color: var(--head-ink); font-weight: 800; font-size: 1.15rem;
+}
+.chip-art.has-art .chip-num { position: absolute; left: 4px; bottom: 4px; z-index: 1; font-size: 0.72rem; line-height: 1.5; padding: 0 7px; border-radius: 8px; background: var(--chip); color: var(--chip-ink); }
+.chip-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Basics ---------- */
 .eyebrow { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.74rem; color: var(--muted); margin: 0 0 4px; }
@@ -207,6 +272,8 @@ mark { background: color-mix(in srgb, var(--amber) 28%, transparent); color: inh
 .num { width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: var(--teal-ink); display: grid; place-items: center; font-weight: 700; flex: none; }
 .pill { font-size: 0.76rem; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .pill.done { color: var(--good); border-color: var(--good); }
+.pill.solid { background: var(--card); color: var(--ink); font-weight: 600; font-size: 0.82rem; padding: 5px 13px; }
+.pill.solid.good { color: var(--good); border-color: var(--good); }
 .pill.bad { color: var(--bad); border-color: var(--bad); }
 
 /* ---------- Word panel (bottom sheet) ---------- */

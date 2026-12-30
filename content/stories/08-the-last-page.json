@@ -2,6 +2,7 @@
   "id": "the-last-page",
   "order": 8,
   "theme": "mystery",
+  "visual": { "palette": "midnight-silver" },
   "title": {
     "ar": "الصَّفْحَة الأَخِيرَة",
     "en": "The Last Page"

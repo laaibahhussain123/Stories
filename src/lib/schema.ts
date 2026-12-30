@@ -2,6 +2,7 @@ import { z } from "zod";
 import { normalizeArabic, countWords } from "./arabic";
 import { stripMarkup, vocabIdsIn } from "./markup";
 import { tokenizeParagraph } from "./words";
+import { PALETTE_IDS } from "./palettes";
 
 const slug = z.string().regex(/^[a-z0-9-]+$/, "use lowercase letters, digits and hyphens");
 const text = z.string().trim().min(1);
@@ -48,11 +49,25 @@ export const comprehensionSchema = z.object({
   evidence: text,
 });
 
+/**
+ * Optional look of a story. All fields are optional: no `visual` = neutral palette + a text cover.
+ *   "visual": { "palette": "lavender-sun", "cover": "/covers/my-story.svg", "coverAlt": "A yellow taxi passing a minaret" }
+ * `cover` is a file under public/ (svg, png, jpg or webp). A cover needs `coverAlt` so screen readers can describe it.
+ */
+export const visualSchema = z
+  .object({
+    palette: z.enum(PALETTE_IDS).optional(),
+    cover: z.string().regex(/^\/covers\/[a-z0-9][a-z0-9._-]*\.(svg|png|jpe?g|webp)$/, "use a path like /covers/my-story.svg").optional(),
+    coverAlt: text.optional(),
+  })
+  .refine((v) => !v.cover || !!v.coverAlt, { message: "a cover needs coverAlt (a short description of the picture)", path: ["coverAlt"] });
+
 export const storySchema = z
   .object({
     id: slug,
     order: z.number().int().min(1),
     theme: z.enum(["mystery", "funny", "choice", "kindness"]),
+    visual: visualSchema.optional(),
     title: z.object({ ar: text, en: text }),
     paragraphs: z.array(paragraphSchema).min(3).max(7),
     vocab: z.array(vocabSchema).length(5),
@@ -132,6 +147,7 @@ export const storySchema = z
   });
 
 export type Story = z.infer<typeof storySchema>;
+export type Visual = z.infer<typeof visualSchema>;
 export type Vocab = z.infer<typeof vocabSchema>;
 
 export const WORD_RANGE = { min: 100, max: 150 } as const;

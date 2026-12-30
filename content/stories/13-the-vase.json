@@ -2,6 +2,7 @@
   "id": "the-vase",
   "order": 13,
   "theme": "choice",
+  "visual": { "palette": "rose-clay" },
   "title": {
     "ar": "المَزْهَرِيَّة",
     "en": "The Vase"

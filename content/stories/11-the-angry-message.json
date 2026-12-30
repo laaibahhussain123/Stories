@@ -2,6 +2,7 @@
   "id": "the-angry-message",
   "order": 11,
   "theme": "choice",
+  "visual": { "palette": "ocean-teal" },
   "title": {
     "ar": "الرِّسَالَة الغَاضِبَة",
     "en": "The Angry Message"

@@ -2,6 +2,7 @@
   "id": "the-last-bag-of-rice",
   "order": 7,
   "theme": "choice",
+  "visual": { "palette": "ocean-teal" },
   "title": {
     "ar": "آخِر كِيس أَرُزّ",
     "en": "The Last Bag of Rice"

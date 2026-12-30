@@ -1,18 +1,13 @@
 import { getPublishedView } from "@/lib/published";
 import { addDays } from "@/lib/schedule";
+import { coverInfo } from "@/lib/visual";
 import { ArchiveList } from "@/components/ArchiveList";
 
 export const dynamic = "force-dynamic";
 
 export default function ArchivePage() {
   const view = getPublishedView();
-  const items = view.stories.map((s) => ({
-    id: s.id,
-    order: s.order,
-    titleAr: s.title.ar,
-    titleEn: s.title.en,
-    releasedOn: addDays(view.launchDate, s.order - 1),
-  }));
+  const items = view.stories.map((s) => ({ ...coverInfo(s), releasedOn: addDays(view.launchDate, s.order - 1) }));
   return (
     <>
       <h1>Archive</h1>
