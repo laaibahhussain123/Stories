@@ -8,16 +8,35 @@
  * Later, optional accounts can upload this blob and merge by key + timestamps.
  */
 import { useSyncExternalStore } from "react";
+import { normalizeArabic } from "./arabic";
 
 const KEY = "kahani:v1";
+
+/** One finished attempt at one of the three tests. They are kept apart on purpose. */
+export type QuizResult = { score: number; total: number; skipped: number; at: string };
+export type QuizKind = "vocab" | "comp" | "pron";
 
 export type StoryProgress = {
   attempts: number;
   completedAt?: string;
-  vocabScore?: number; // out of 5
-  compScore?: number; // out of 2
+  vocabScore?: number; // legacy (single combined quiz), out of 5
+  compScore?: number; // legacy, out of 2
   fact?: "correct" | "self" | "missed";
   lastQuizAt?: string;
+  /** Latest result of each separate test. */
+  results?: Partial<Record<QuizKind, QuizResult>>;
+};
+
+/** A word the learner saved. Per-device, like the rest of the progress. */
+export type DictionaryEntry = {
+  id: string;
+  ar: string; // the word, with vowel marks
+  meaning: string;
+  sentenceAr: string;
+  sentenceEn: string;
+  storyId: string;
+  featured: boolean;
+  addedAt: string;
 };
 
 export type MissedWord = {
@@ -38,9 +57,11 @@ export type Progress = {
   deviceId: string;
   stories: Record<string, StoryProgress>;
   missed: Record<string, MissedWord>;
+  /** Added after v1 shipped: older saved data simply has no dictionary yet. */
+  dictionary: DictionaryEntry[];
 };
 
-export const EMPTY_PROGRESS: Progress = { version: 1, deviceId: "", stories: {}, missed: {} };
+export const EMPTY_PROGRESS: Progress = { version: 1, deviceId: "", stories: {}, missed: {}, dictionary: [] };
 /** Correct answers in a row (in Review) before a word leaves the list. */
 export const MASTER_STREAK = 2;
 
@@ -52,7 +73,9 @@ function load(): Progress {
     const raw = window.localStorage.getItem(KEY);
     if (!raw) return EMPTY_PROGRESS;
     const p = JSON.parse(raw) as Progress;
-    if (p && p.version === 1 && typeof p.stories === "object" && typeof p.missed === "object") return p;
+    if (p && p.version === 1 && typeof p.stories === "object" && typeof p.missed === "object") {
+      return { ...p, dictionary: Array.isArray(p.dictionary) ? p.dictionary : [] };
+    }
   } catch {
     /* storage blocked or corrupt: start fresh in memory */
   }
@@ -139,6 +162,53 @@ export function recordStoryResult(storyId: string, r: Partial<StoryProgress>) {
           attempts: old.attempts + 1,
           completedAt: old.completedAt ?? new Date().toISOString(),
           lastQuizAt: new Date().toISOString(),
+        },
+      },
+    };
+  });
+}
+
+/** Same word + same meaning is one entry; a different meaning of the same word is a separate entry. */
+export function dictionaryKey(ar: string, meaning: string): string {
+  return `${normalizeArabic(ar)}|${meaning.trim().toLowerCase().replace(/\s+/g, " ")}`;
+}
+
+export function hasDictionaryEntry(list: readonly DictionaryEntry[], ar: string, meaning: string): boolean {
+  const k = dictionaryKey(ar, meaning);
+  return list.some((e) => dictionaryKey(e.ar, e.meaning) === k);
+}
+
+export function addDictionaryEntry(e: Omit<DictionaryEntry, "id" | "addedAt">): "added" | "duplicate" {
+  let result: "added" | "duplicate" = "added";
+  commit((p) => {
+    if (hasDictionaryEntry(p.dictionary, e.ar, e.meaning)) {
+      result = "duplicate";
+      return p;
+    }
+    return { ...p, dictionary: [{ ...e, id: crypto.randomUUID(), addedAt: new Date().toISOString() }, ...p.dictionary] };
+  });
+  return result;
+}
+
+export function removeDictionaryEntry(id: string) {
+  commit((p) => ({ ...p, dictionary: p.dictionary.filter((e) => e.id !== id) }));
+}
+
+/** Stores the latest result of one test without touching the other two. */
+export function recordQuizResult(storyId: string, kind: QuizKind, r: Omit<QuizResult, "at">) {
+  commit((p) => {
+    const old = p.stories[storyId] ?? { attempts: 0 };
+    const now = new Date().toISOString();
+    return {
+      ...p,
+      stories: {
+        ...p.stories,
+        [storyId]: {
+          ...old,
+          attempts: old.attempts + 1,
+          completedAt: old.completedAt ?? now,
+          lastQuizAt: now,
+          results: { ...old.results, [kind]: { ...r, at: now } },
         },
       },
     };

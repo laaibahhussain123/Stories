@@ -2,48 +2,133 @@
   "id": "the-wallet",
   "order": 3,
   "theme": "choice",
-  "title": { "ar": "المَحْفَظَة", "en": "The Wallet" },
+  "visual": { "palette": "ocean-teal" },
+  "title": {
+    "ar": "المَحْفَظَة",
+    "en": "The Wallet"
+  },
   "paragraphs": [
     {
       "ar": "فِي مَوْقِف الحَافِلَة، وَجَدَ يُوسُف [[wallet|مَحْفَظَة]] سَوْدَاء. كَانَتْ فِيهَا نُقُود كَثِيرَة! لَكِنَّ يُوسُف لَا يَمْلِك ثَمَن [[ticket|التَّذْكِرَة]]، وَعِنْدَهُ امْتِحَان بَعْد سَاعَة. قَبْل قَلِيل، قَالَ لَهُ سَائِق الحَافِلَة بِغَضَب: «لَا تَذْكِرَة، لَا رُكُوب!»",
-      "en": "At the bus stop, Yusuf found a black wallet. It had a lot of money in it! But Yusuf could not afford the ticket, and he had an exam in an hour. A moment ago, the bus driver had told him angrily: \"No ticket, no ride!\""
+      "en": "At the bus stop, Yusuf found a black wallet. It had a lot of money in it! But Yusuf could not afford the ticket, and he had an exam in an hour. A moment ago, the bus driver had told him angrily: \"No ticket, no ride!\"",
+      "gloss": ["at", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "not", "~", "~", "~", "~", "~", "in", "~", "~", "~", "~", "to him", "~", "~", "~", "no", "~", "no", "~"],
+      "sentencesEn": ["At the bus stop, Yusuf found a black wallet.", "It had a lot of money in it!", "But Yusuf could not afford the ticket, and he had an exam in an hour.", "A moment ago, the bus driver had told him angrily: \"No ticket, no ride!\""]
     },
     {
       "ar": "وَقَفَ يُوسُف وَفَكَّرَ طَوِيلًا. كَانَ قَلْبُه يَدُقّ بِسُرْعَة شَدِيدَة. هَلْ يَأْخُذ قَلِيلًا مِنَ النُّقُود؟ لَا أَحَد يَرَاه. ثُمَّ نَظَرَ إِلَى المَحْفَظَة وَقَالَ: «لَيْسَتْ لِي.»",
-      "en": "Yusuf stood and thought for a long time. His heart was beating very fast. Should he take a little of the money? No one could see him. Then he looked at the wallet and said: \"It is not mine.\""
+      "en": "Yusuf stood and thought for a long time. His heart was beating very fast. Should he take a little of the money? No one could see him. Then he looked at the wallet and said: \"It is not mine.\"",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "should", "he takes", "~", "~", "~", "no", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["Yusuf stood and thought for a long time.", "His heart was beating very fast.", "Should he take a little of the money?", "No one can see him.", "Then he looked at the wallet and said: \"It is not mine.\""]
     },
     {
       "ar": "[[run|رَكَضَ]] يُوسُف خَلْف الحَافِلَة وَهِيَ تَتَحَرَّك، وَطَرَقَ البَاب. فَتَحَ السَّائِق، فَقَالَ يُوسُف: «وَجَدْتُ هَذِه عَلَى الأَرْض. هَلْ هِيَ لَك؟»",
-      "en": "Yusuf ran after the bus while it was moving, and knocked on the door. The driver opened it, and Yusuf said: \"I found this on the ground. Is it yours?\""
+      "en": "Yusuf ran after the bus while it was moving, and knocked on the door. The driver opened it, and Yusuf said: \"I found this on the ground. Is it yours?\"",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "is", "~", "~"],
+      "sentencesEn": ["Yusuf ran after the bus while it was moving, and knocked on the door.", "The driver opened it, and Yusuf said: \"I found this on the ground.", "Is it yours?\""]
     },
     {
       "ar": "نَظَرَ السَّائِق إِلَى المَحْفَظَة بِدَهْشَة. كَانَتْ مَحْفَظَتَه! كَانَ وَجْهُه أَحْمَر. قَالَ: «أَنَا [[sorry|آسِف]] يَا بُنَيّ. اِرْكَبْ، الرِّحْلَة [[free|مَجَّانًا]] اليَوْم!» وَوَصَلَ يُوسُف إِلَى الامْتِحَان فِي الوَقْت المُحَدَّد.",
-      "en": "The driver looked at the wallet in amazement. It was his wallet! His face was red. He said: \"I am sorry, my boy. Get on, the ride is free today!\" And Yusuf reached the exam on time."
+      "en": "The driver looked at the wallet in amazement. It was his wallet! His face was red. He said: \"I am sorry, my boy. Get on, the ride is free today!\" And Yusuf reached the exam on time.",
+      "gloss": ["~", "~", "~", "~", "~", "it was", "~", "~", "~", "~", "~", "I am", "~", "~", "~", "~", "~", "~", "today", "~", "~", "~", "~", "on", "~", "~"],
+      "sentencesEn": ["The driver looked at the wallet in amazement.", "It was his wallet!", "His face was red.", "He said: \"I am sorry, my boy.", "Get on, the ride is free today!\"", "And Yusuf reached the exam on time."]
     }
   ],
   "vocab": [
-    { "id": "wallet", "ar": "مَحْفَظَة", "en": "wallet", "exampleAr": "مَحْفَظَتِي فِي الحَقِيبَة.", "exampleEn": "My wallet is in the bag." },
-    { "id": "ticket", "ar": "تَذْكِرَة", "en": "ticket", "exampleAr": "اِشْتَرَيْتُ تَذْكِرَة لِلْقِطَار.", "exampleEn": "I bought a ticket for the train." },
-    { "id": "run", "ar": "رَكَضَ", "en": "ran", "exampleAr": "رَكَضَ الوَلَد إِلَى أُمِّه.", "exampleEn": "The boy ran to his mother." },
-    { "id": "sorry", "ar": "آسِف", "en": "sorry", "exampleAr": "أَنَا آسِف، تَأَخَّرْتُ.", "exampleEn": "I am sorry, I am late." },
-    { "id": "free", "ar": "مَجَّانًا", "en": "for free", "exampleAr": "الدُّخُول مَجَّانًا اليَوْم.", "exampleEn": "Entry is free today." }
+    {
+      "id": "wallet",
+      "ar": "مَحْفَظَة",
+      "en": "wallet",
+      "exampleAr": "مَحْفَظَتِي فِي الحَقِيبَة.",
+      "exampleEn": "My wallet is in the bag."
+    },
+    {
+      "id": "ticket",
+      "ar": "تَذْكِرَة",
+      "en": "ticket",
+      "exampleAr": "اِشْتَرَيْتُ تَذْكِرَة لِلْقِطَار.",
+      "exampleEn": "I bought a ticket for the train."
+    },
+    {
+      "id": "run",
+      "ar": "رَكَضَ",
+      "en": "ran",
+      "exampleAr": "رَكَضَ الوَلَد إِلَى أُمِّه.",
+      "exampleEn": "The boy ran to his mother."
+    },
+    {
+      "id": "sorry",
+      "ar": "آسِف",
+      "en": "sorry",
+      "exampleAr": "أَنَا آسِف، تَأَخَّرْتُ.",
+      "exampleEn": "I am sorry, I am late."
+    },
+    {
+      "id": "free",
+      "ar": "مَجَّانًا",
+      "en": "for free",
+      "exampleAr": "الدُّخُول مَجَّانًا اليَوْم.",
+      "exampleEn": "Entry is free today."
+    }
+  ],
+  "vocabQuiz": [
+    {
+      "id": "q-run",
+      "vocabId": "run",
+      "type": "meaning",
+      "correct": "ran",
+      "distractors": ["walked", "waited", "jumped"]
+    },
+    {
+      "id": "q-sorry",
+      "vocabId": "sorry",
+      "type": "meaning",
+      "correct": "sorry",
+      "distractors": ["grateful", "surprised", "tired"]
+    },
+    {
+      "id": "q-free",
+      "vocabId": "free",
+      "type": "meaning",
+      "correct": "for free",
+      "distractors": ["very late", "all together", "once again"]
+    },
+    {
+      "id": "q-wallet",
+      "vocabId": "wallet",
+      "type": "usage",
+      "distractors": ["My ticket is in the bag.", "My phone is in the bag.", "My book is in the bag."]
+    },
+    {
+      "id": "q-ticket",
+      "vocabId": "ticket",
+      "type": "usage",
+      "distractors": ["I bought a map for the train.", "I bought a jacket for the train.", "I bought a bottle for the train."]
+    }
   ],
   "comprehension": [
     {
       "id": "why-no-ride",
       "promptAr": "لِمَاذَا لَمْ يَرْكَب يُوسُف الحَافِلَة فِي البِدَايَة؟",
       "promptEn": "Why did Yusuf not ride the bus at first?",
-      "options": ["لَا يَمْلِك ثَمَن التَّذْكِرَة", "كَانَ مَرِيضًا", "نَسِيَ كِتَابَه"],
-      "answerIndex": 0,
+      "correct": "لَا يَمْلِك ثَمَن التَّذْكِرَة",
+      "distractors": ["كَانَ يَنْتَظِر صَدِيقَه", "نَسِيَ مَوْعِد الامْتِحَان", "ضَاعَ مِنْهُ هَاتِفُه"],
       "evidence": "لَا يَمْلِك ثَمَن التَّذْكِرَة"
     },
     {
       "id": "whose-wallet",
       "promptAr": "لِمَنْ كَانَتِ المَحْفَظَة؟",
       "promptEn": "Whose wallet was it?",
-      "options": ["لِسَائِق الحَافِلَة", "لِمُعَلِّم يُوسُف", "لِأُمّ يُوسُف"],
-      "answerIndex": 0,
+      "correct": "لِسَائِق الحَافِلَة",
+      "distractors": ["لِمُعَلِّم يُوسُف", "لِرَجُل فِي المَوْقِف", "لِامْرَأَة عَجُوز"],
       "evidence": "كَانَتْ مَحْفَظَتَه"
+    },
+    {
+      "id": "why-not-take",
+      "promptAr": "لِمَاذَا لَمْ يَأْخُذْ يُوسُف النُّقُود؟",
+      "promptEn": "Why did Yusuf not take the money?",
+      "correct": "لِأَنَّ المَحْفَظَة لَيْسَتْ لَهُ",
+      "distractors": ["لِأَنَّ النُّقُود قَلِيلَة", "لِأَنَّ أَحَدًا رَآهُ", "لِأَنَّهُ لَا يُحِبّ النُّقُود"],
+      "evidence": "لَيْسَتْ لِي"
     }
   ],
   "exercises": {

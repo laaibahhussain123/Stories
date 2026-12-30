@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { getPublishedView, pickFeatured } from "@/lib/published";
+import { getPalette } from "@/lib/palettes";
+import { coverInfo, readMinutes } from "@/lib/visual";
 import { StoryExperience } from "@/components/StoryExperience";
-import { ReminderCard } from "@/components/ReminderCard";
 
 // The answer depends on the clock (midnight in Asia/Kolkata), so never prerender it.
 export const dynamic = "force-dynamic";
@@ -19,9 +20,6 @@ export default function TodayPage() {
     );
   }
 
-  // The calendar reminder starts today, or on launch day if the app has not launched yet.
-  const calendarStart = view.state.today > view.launchDate ? view.state.today : view.launchDate;
-
   return (
     <>
       {view.state.caughtUp && (
@@ -33,8 +31,20 @@ export default function TodayPage() {
           </p>
         </section>
       )}
-      <StoryExperience key={story.id} story={story} heading={view.state.caughtUp ? "Latest story" : "Today’s story"} />
-      <ReminderCard calendarStart={calendarStart} />
+      <StoryExperience
+        key={story.id}
+        story={story}
+        heading={view.state.caughtUp ? "Latest story" : "Today’s story"}
+        intro={{ minutes: readMinutes(story), earlier: view.stories.slice(-3, -1).reverse().map(coverInfo) }}
+      />
+      <p className="muted small center nudge">
+        Want a nudge? Pick your daily reminder time in <Link href="/settings">Settings</Link>.
+      </p>
     </>
   );
+}
+
+export function generateViewport() {
+  const story = pickFeatured(getPublishedView());
+  return { themeColor: getPalette(story?.visual?.palette).head };
 }

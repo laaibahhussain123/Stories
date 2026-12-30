@@ -50,10 +50,13 @@ self.addEventListener("pushsubscriptionchange", (event) => {
         const key = event.oldSubscription && event.oldSubscription.options && event.oldSubscription.options.applicationServerKey;
         if (!key) return;
         const sub = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+        // Pass the old subscription along so the server carries over this device's chosen time and timezone.
+        const old = event.oldSubscription && event.oldSubscription.toJSON ? event.oldSubscription.toJSON() : null;
+        const replaces = old && old.endpoint && old.keys && old.keys.auth ? { endpoint: old.endpoint, auth: old.keys.auth } : undefined;
         await fetch("/api/push/subscribe", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ subscription: sub.toJSON() }),
+          body: JSON.stringify({ subscription: sub.toJSON(), replaces }),
         });
       } catch (e) { /* the next opt-in will fix it */ }
     })(),

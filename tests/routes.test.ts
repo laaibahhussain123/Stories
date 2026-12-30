@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 vi.mock("@/lib/push-store", () => ({
   saveSubscription: vi.fn(),
+  updateSettings: vi.fn(),
+  getSettings: vi.fn(),
   removeSubscription: vi.fn(),
   findSubscription: vi.fn(),
   claimTestSlot: vi.fn(),
@@ -14,6 +16,8 @@ import * as store from "@/lib/push-store";
 import { POST as subscribe } from "@/app/api/push/subscribe/route";
 import { POST as unsubscribe } from "@/app/api/push/unsubscribe/route";
 import { POST as testPush } from "@/app/api/push/test/route";
+import { POST as settings } from "@/app/api/push/settings/route";
+import { POST as status } from "@/app/api/push/status/route";
 import { POST as cron } from "@/app/api/cron/daily/route";
 
 const endpoint = "https://fcm.googleapis.com/fcm/send/abc123";
@@ -28,7 +32,7 @@ describe("subscribe / unsubscribe", () => {
     vi.mocked(store.saveSubscription).mockResolvedValue("ok");
     const res = await subscribe(req({ subscription: { endpoint, keys } }));
     expect(res.status).toBe(200);
-    expect(store.saveSubscription).toHaveBeenCalledWith({ endpoint, keys }, null);
+    expect(store.saveSubscription).toHaveBeenCalledWith({ endpoint, keys }, null, { time: undefined, timezone: undefined });
   });
   it("refuses endpoints that are not real browser push services", async () => {
     for (const bad of ["https://evil.example.com/hook", "http://fcm.googleapis.com/x", "https://169.254.169.254/latest", "not a url"]) {
@@ -53,6 +57,50 @@ describe("subscribe / unsubscribe", () => {
     const res = await subscribe(req({ subscription: { endpoint, keys } }));
     expect(res.status).toBe(503);
     expect(JSON.stringify(await res.json())).not.toContain("SUPABASE_URL");
+  });
+});
+
+describe("reminder time per device", () => {
+  it("saves the chosen time and timezone when subscribing", async () => {
+    vi.mocked(store.saveSubscription).mockResolvedValue("ok");
+    const res = await subscribe(req({ subscription: { endpoint, keys }, time: "07:30", timezone: "America/New_York" }));
+    expect(res.status).toBe(200);
+    expect(store.saveSubscription).toHaveBeenCalledWith({ endpoint, keys }, null, { time: "07:30", timezone: "America/New_York" });
+  });
+  it("keeps the chosen time when the browser rotates its subscription", async () => {
+    vi.mocked(store.saveSubscription).mockResolvedValue("ok");
+    vi.mocked(store.getSettings).mockResolvedValue({ time: "21:30", timezone: "Europe/London" });
+    vi.mocked(store.removeSubscription).mockResolvedValue();
+    const oldEndpoint = "https://fcm.googleapis.com/fcm/send/old";
+    const res = await subscribe(req({ subscription: { endpoint, keys }, replaces: { endpoint: oldEndpoint, auth: keys.auth } }));
+    expect(res.status).toBe(200);
+    expect(store.saveSubscription).toHaveBeenCalledWith({ endpoint, keys }, null, { time: "21:30", timezone: "Europe/London" });
+    expect(store.removeSubscription).toHaveBeenCalledWith(oldEndpoint, keys.auth);
+  });
+  it("rejects times that are not on the hour or half hour, and unknown timezones", async () => {
+    for (const body of [{ time: "19:15" }, { time: "7pm" }, { time: "24:00" }, { timezone: "Mars/Olympus" }, { timezone: "x".repeat(80) }]) {
+      expect((await subscribe(req({ subscription: { endpoint, keys }, ...body }))).status).toBe(400);
+    }
+    expect(store.saveSubscription).not.toHaveBeenCalled();
+  });
+  it("changes the time of one device, proving ownership with endpoint + auth", async () => {
+    vi.mocked(store.updateSettings).mockResolvedValue(true);
+    const res = await settings(req({ endpoint, auth: keys.auth, time: "21:00", timezone: "Asia/Kolkata" }));
+    expect(res.status).toBe(200);
+    expect(store.updateSettings).toHaveBeenCalledWith(endpoint, keys.auth, "21:00", "Asia/Kolkata");
+    expect((await settings(req({ endpoint, time: "21:00", timezone: "Asia/Kolkata" }))).status).toBe(400);
+    expect((await settings(req({ endpoint, auth: keys.auth, time: "21:10", timezone: "Asia/Kolkata" }))).status).toBe(400);
+  });
+  it("says so when the device isn't subscribed", async () => {
+    vi.mocked(store.updateSettings).mockResolvedValue(false);
+    expect((await settings(req({ endpoint, auth: keys.auth, time: "21:00", timezone: "Asia/Kolkata" }))).status).toBe(404);
+  });
+  it("reports the saved time so Settings survives a reload", async () => {
+    vi.mocked(store.getSettings).mockResolvedValue({ time: "21:00", timezone: "Asia/Kolkata" });
+    const res = await status(req({ endpoint, auth: keys.auth }));
+    expect(await res.json()).toEqual({ active: true, time: "21:00", timezone: "Asia/Kolkata" });
+    vi.mocked(store.getSettings).mockResolvedValue(null);
+    expect(await (await status(req({ endpoint, auth: keys.auth }))).json()).toEqual({ active: false });
   });
 });
 

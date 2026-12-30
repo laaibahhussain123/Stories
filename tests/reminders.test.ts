@@ -98,7 +98,7 @@ describe("safe retries: never a duplicate for the same day", () => {
     const store = new FakeStore();
     store.add(2);
     const now = at("2026-12-19T13:30:00Z");
-    await store.claimBatch("2026-12-19", 1, 3); // claimed, then the process died before sending
+    await store.claimBatch(now, 1, 3); // claimed, then the process died before sending
     const send = vi.fn(ok);
     await runDailyReminders({ ...base, now, store, send });
     expect(send).toHaveBeenCalledTimes(1);
@@ -174,5 +174,80 @@ describe("expired subscriptions and bounded batches", () => {
     const r2 = await runDailyReminders({ ...base, now, store, send: ok, batchSize: 10 });
     expect(r1.sent + r2.sent).toBe(50);
     expect(r2.status).toBe("complete");
+  });
+});
+
+describe("each device gets its own time", () => {
+  const send = () => {
+    const seen: string[] = [];
+    const fn: Sender = async (s) => (seen.push(s.id), { outcome: "sent" });
+    return { seen, fn };
+  };
+
+  it("two devices with different times are notified at their own local time, once each", async () => {
+    const store = new FakeStore();
+    store.add(1, "ist", { timezone: "Asia/Kolkata", minute: 1140 }); // 7:00 PM IST = 13:30 UTC
+    store.add(1, "ny", { timezone: "America/New_York", minute: 480 }); // 8:00 AM EST = 13:00 UTC
+    const { seen, fn } = send();
+    const run = (iso: string) => runDailyReminders({ ...base, now: at(iso), store, send: fn });
+    await run("2026-12-20T12:30:00Z");
+    expect(seen).toEqual([]);
+    await run("2026-12-20T13:00:00Z");
+    expect(seen).toEqual(["ny2"]);
+    await run("2026-12-20T13:30:00Z");
+    expect(seen).toEqual(["ny2", "ist1"]);
+    // the shared scheduler runs every 30 minutes: later runs send nothing more that day
+    for (const t of ["14:00", "14:30", "15:00", "18:00"]) await run(`2026-12-20T${t}:00Z`);
+    expect(seen).toHaveLength(2);
+  });
+
+  it("changing a device's time changes when it is delivered", async () => {
+    const store = new FakeStore();
+    store.add(1, "d", { minute: 1140 });
+    const { seen, fn } = send();
+    await runDailyReminders({ ...base, now: at("2026-12-20T13:30:00Z"), store, send: fn });
+    expect(seen).toHaveLength(1);
+    store.subs.get("d1")!.minute = 1260; // moved to 9:00 PM IST = 15:30 UTC
+    await runDailyReminders({ ...base, now: at("2026-12-21T13:30:00Z"), store, send: fn });
+    expect(seen).toHaveLength(1); // 7 PM no longer fires
+    await runDailyReminders({ ...base, now: at("2026-12-21T15:30:00Z"), store, send: fn });
+    expect(seen).toHaveLength(2);
+  });
+
+  it("a device whose reminders were turned off (removed) is never notified", async () => {
+    const store = new FakeStore();
+    store.add(2);
+    store.subs.delete("s1");
+    const { seen, fn } = send();
+    await runDailyReminders({ ...base, now: at("2026-12-20T13:30:00Z"), store, send: fn });
+    expect(seen).toEqual(["s2"]);
+  });
+
+  it("the delivery belongs to the device's local date", async () => {
+    const store = new FakeStore();
+    store.add(1, "akl", { timezone: "Pacific/Auckland", minute: 1140 }); // UTC+13 in December
+    const sent: string[] = [];
+    await runDailyReminders({ ...base, now: at("2026-12-20T06:00:00Z"), store, send: async (s) => (sent.push(s.endpoint), { outcome: "sent" }) });
+    expect([...store.deliveries.keys()]).toEqual(["2026-12-20|akl1"]);
+  });
+
+  it("every device is told about the story that is current in India", async () => {
+    const store = new FakeStore();
+    store.add(1, "la", { timezone: "America/Los_Angeles", minute: 1140 }); // 7 PM PST = 03:00 UTC next day = 08:30 IST
+    const send2 = vi.fn(ok);
+    await runDailyReminders({ ...base, now: at("2026-12-21T03:00:00Z"), store, send: send2 });
+    expect(send2.mock.calls[0][1].body).toBe("Story 4: عنوان 4"); // IST date 2026-12-21 is story 4
+  });
+});
+
+describe("timezone names", () => {
+  it("treats a renamed zone as the same zone, but a real move as a change", async () => {
+    const { zonesEquivalent, canonicalZone, isValidTimeZone, localClock } = await import("@/lib/reminder-time");
+    expect(canonicalZone("Asia/Calcutta")).toBe("Asia/Kolkata");
+    expect(zonesEquivalent("Asia/Calcutta", "Asia/Kolkata")).toBe(true);
+    expect(zonesEquivalent("Asia/Kolkata", "America/New_York")).toBe(false);
+    expect(isValidTimeZone("America/New_York")).toBe(true);
+    expect(isValidTimeZone("Mars/Olympus")).toBe(false);
+    expect(localClock(new Date("2026-12-26T13:30:00Z"), "Asia/Kolkata")).toEqual({ date: "2026-12-26", minute: 1140 });
   });
 });

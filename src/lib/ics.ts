@@ -1,6 +1,5 @@
-import { SCHEDULE } from "./config";
+import { DEFAULT_REMINDER_TIME } from "./reminder-time";
 
-const TZ = SCHEDULE.reminderTimeZone;
 const pad = (n: number) => String(n).padStart(2, "0");
 const compact = (ymd: string) => ymd.replace(/-/g, "");
 
@@ -20,29 +19,23 @@ const escapeText = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").
 
 export const REMINDER_TITLE = "Read today's Arabic story";
 
-/** A repeating daily 7 p.m. India-time event, for devices that cannot receive web push. */
-export function buildDailyReminderIcs(opts: { startDate: string; siteUrl: string; now?: Date }): string {
+/**
+ * A repeating daily event at `time` on the phone's own clock ("floating" time: no timezone attached),
+ * for devices that cannot receive web push. Travelling or daylight saving keep it at the same local time.
+ */
+export function buildDailyReminderIcs(opts: { startDate: string; siteUrl: string; time?: string; now?: Date }): string {
   const now = opts.now ?? new Date();
   const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
-  const hh = pad(SCHEDULE.reminderHour);
+  const hhmm = (opts.time ?? DEFAULT_REMINDER_TIME).replace(":", "");
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Daily Arabic Story//EN",
     "CALSCALE:GREGORIAN",
-    "BEGIN:VTIMEZONE",
-    `TZID:${TZ}`,
-    "BEGIN:STANDARD",
-    "DTSTART:19451015T000000",
-    "TZOFFSETFROM:+0530",
-    "TZOFFSETTO:+0530",
-    "TZNAME:IST",
-    "END:STANDARD",
-    "END:VTIMEZONE",
     "BEGIN:VEVENT",
     "UID:daily-arabic-story-reminder@" + new URL(opts.siteUrl).hostname,
     `DTSTAMP:${stamp}`,
-    `DTSTART;TZID=${TZ}:${compact(opts.startDate)}T${hh}0000`,
+    `DTSTART:${compact(opts.startDate)}T${hhmm}00`,
     "DURATION:PT15M",
     "RRULE:FREQ=DAILY",
     `SUMMARY:${escapeText(REMINDER_TITLE)}`,
@@ -59,15 +52,16 @@ export function buildDailyReminderIcs(opts: { startDate: string; siteUrl: string
   return lines.map(fold).join("\r\n") + "\r\n";
 }
 
-export function googleCalendarUrl(opts: { startDate: string; siteUrl: string }): string {
-  const hh = pad(SCHEDULE.reminderHour);
+export function googleCalendarUrl(opts: { startDate: string; siteUrl: string; time?: string }): string {
+  const hhmm = (opts.time ?? DEFAULT_REMINDER_TIME).replace(":", "");
+  const endMin = (Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(2)) + 15) % 1440;
+  const end = `${pad(Math.floor(endMin / 60))}${pad(endMin % 60)}`;
   const day = compact(opts.startDate);
   const p = new URLSearchParams({
     action: "TEMPLATE",
     text: REMINDER_TITLE,
     details: `Open ${opts.siteUrl}`,
-    dates: `${day}T${hh}0000/${day}T${hh}1500`,
-    ctz: TZ,
+    dates: `${day}T${hhmm}00/${day}T${end}00`, // no ctz: Google uses the calendar owner's own timezone
     recur: "RRULE:FREQ=DAILY",
   });
   return `https://calendar.google.com/calendar/render?${p.toString()}`;

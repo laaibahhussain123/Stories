@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TIME_RE, isValidTimeZone } from "./reminder-time";
 
 /**
  * The server will POST to whatever endpoint a client registers, so only the real browser push
@@ -30,7 +31,15 @@ const key = z
   .max(256)
   .regex(/^[A-Za-z0-9_\-+/=]+$/);
 
+const timeField = z.string().regex(TIME_RE, "Pick a time on the hour or half hour.");
+const zoneField = z.string().refine(isValidTimeZone, "Unknown timezone.");
+
 export const subscribeBody = z.object({
+  // Optional so a device that subscribed before this feature (or an older page) keeps working.
+  time: timeField.optional(),
+  timezone: zoneField.optional(),
+  /** Set by the service worker when the browser rotates a subscription: carry over the old one's time and timezone. */
+  replaces: z.object({ endpoint: z.string().max(2048).refine(isAllowedPushEndpoint), auth: key }).optional(),
   subscription: z.object({
     endpoint: z.string().max(2048).refine(isAllowedPushEndpoint, "unsupported push service"),
     keys: z.object({ p256dh: key, auth: key }),
@@ -41,4 +50,11 @@ export const subscribeBody = z.object({
 export const identifyBody = z.object({
   endpoint: z.string().max(2048).refine(isAllowedPushEndpoint, "unsupported push service"),
   auth: key,
+});
+
+export const settingsBody = z.object({
+  endpoint: z.string().max(2048).refine(isAllowedPushEndpoint, "unsupported push service"),
+  auth: key,
+  time: timeField,
+  timezone: zoneField,
 });

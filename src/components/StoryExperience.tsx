@@ -1,134 +1,116 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { Story } from "@/lib/schema";
-import { parseMarkup } from "@/lib/markup";
-import { recordStoryResult, useProgress } from "@/lib/progress";
-import { Quiz, type QuizSummary } from "./Quiz";
+import { recordQuizResult, useProgress, type QuizKind } from "@/lib/progress";
+import { coverInfo } from "@/lib/visual";
+import { Reader } from "./Reader";
+import { ThemeScope } from "./ThemeScope";
+import { TodayHome, type TodayIntro } from "./TodayHome";
+import { INITIAL_SHELL, QuizShell, tally, type ShellState } from "./quiz/QuizShell";
+import { compItems, pronItems, vocabItems } from "./quiz/Tests";
 
-type Phase = "read" | "quiz" | "done";
+type Phase = "home" | "read" | "practice" | QuizKind;
 
-export function StoryExperience({ story, heading }: { story: Story; heading: string }) {
-  const [phase, setPhase] = useState<Phase>("read");
-  const [summary, setSummary] = useState<QuizSummary | null>(null);
+const TESTS: { kind: QuizKind; title: string; blurb: string }[] = [
+  { kind: "vocab", title: "Vocabulary test", blurb: "What the five words mean in the story, and how they are used." },
+  { kind: "comp", title: "Comprehension test", blurb: "What happened, why, and what it means. Then two answers in Arabic." },
+  { kind: "pron", title: "Pronunciation test", blurb: "Listen, record yourself, play it back and compare." },
+];
+
+/**
+ * One experience for every story: cover card (Today only) → reader → practice → three tests.
+ * The look comes from the story's own `visual.palette`, so each story keeps its theme wherever it is opened.
+ */
+export function StoryExperience({ story, heading, intro }: { story: Story; heading: string; intro?: Omit<TodayIntro, "heading"> }) {
+  return (
+    <ThemeScope palette={story.visual?.palette}>
+      <Flow story={story} heading={heading} intro={intro} />
+    </ThemeScope>
+  );
+}
+
+function Flow({ story, heading, intro }: { story: Story; heading: string; intro?: Omit<TodayIntro, "heading"> }) {
+  const [phase, setPhase] = useState<Phase>(intro ? "home" : "read");
+  const cover = useMemo(() => coverInfo(story), [story]);
+  const [shells, setShells] = useState<Record<QuizKind, ShellState>>({ vocab: INITIAL_SHELL, comp: INITIAL_SHELL, pron: INITIAL_SHELL });
   const progress = useProgress();
-  const missedHere = Object.values(progress.missed).filter((m) => m.storyId === story.id).length;
+  const items = useMemo(() => ({ vocab: vocabItems(story), comp: compItems(story), pron: pronItems(story) }), [story]);
+  const sp = progress.stories[story.id];
 
-  if (phase === "quiz") {
-    return (
-      <Quiz
-        story={story}
-        onFinish={(s) => {
-          setSummary(s);
-          recordStoryResult(story.id, { vocabScore: s.vocabScore, compScore: s.compScore, fact: s.fact });
-          setPhase("done");
-          window.scrollTo({ top: 0 });
-        }}
-      />
-    );
-  }
+  if (phase === "home" && intro) return <TodayHome cover={cover} intro={{ ...intro, heading }} onRead={() => setPhase("read")} />;
 
-  if (phase === "done" && summary) {
+  if (phase === "read")
+    return <Reader story={story} cover={cover} heading={heading} onPractice={() => setPhase("practice")} onBack={intro ? () => setPhase("home") : undefined} />;
+
+  if (phase === "practice") {
+    const missedHere = Object.values(progress.missed).filter((m) => m.storyId === story.id).length;
     return (
-      <section className="card center">
-        <p className="eyebrow">Finished</p>
-        <h2>
-          Words {summary.vocabScore}/5 · Story questions {summary.compScore}/2
-        </h2>
-        <p className="muted">
-          Fact answer:{" "}
-          {summary.fact === "correct" ? "correct" : summary.fact === "self" ? "marked correct by you" : "missed"}
-        </p>
-        {missedHere > 0 ? (
+      <section className="stage-in">
+        <p className="eyebrow">Practise · Story {story.order}</p>
+        <h1>Three short tests</h1>
+        <p className="muted">Each one is separate, with its own result. Do them in any order.</p>
+        <ul className="list">
+          {TESTS.map((t) => {
+            const r = sp?.results?.[t.kind];
+            const now = tally(items[t.kind], shells[t.kind].answers);
+            const inProgress = now.skipped < now.total && shells[t.kind].stage !== "results";
+            return (
+              <li key={t.kind}>
+                <button
+                  className="card test-card"
+                  onClick={() => {
+                    setShells((s) => ({ ...s, [t.kind]: s[t.kind].stage === "results" ? s[t.kind] : { ...s[t.kind], stage: "questions" } }));
+                    setPhase(t.kind);
+                  }}
+                >
+                  <span className="grow">
+                    <strong>{t.title}</strong>
+                    <span className="muted block small">{t.blurb}</span>
+                  </span>
+                  <span className={r ? "pill done" : "pill"}>
+                    {inProgress ? `${now.total - now.skipped}/${now.total} answered` : r ? `Last: ${r.score}/${r.total}` : "Not tried"}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        {missedHere > 0 && (
           <p>
-            {missedHere} word{missedHere > 1 ? "s" : ""} saved to Review.
+            {missedHere} word{missedHere > 1 ? "s" : ""} from this story saved to <Link href="/review">Review</Link>.
           </p>
-        ) : (
-          <p>No missed words. Nice.</p>
         )}
-        <div className="stack">
-          {Object.keys(progress.missed).length > 0 && (
-            <Link href="/review" className="btn primary">
-              Review missed words
-            </Link>
-          )}
-          <Link href="/archive" className="btn">
-            Archive
-          </Link>
+        <div className="row">
           <button className="btn" onClick={() => setPhase("read")}>
-            Read it again
+            Read the story again
           </button>
+          <Link href="/dictionary" className="btn">
+            My Dictionary
+          </Link>
         </div>
       </section>
     );
   }
 
-  return <Reader story={story} heading={heading} onQuiz={() => setPhase("quiz")} />;
-}
-
-function Reader({ story, heading, onQuiz }: { story: Story; heading: string; onQuiz: () => void }) {
-  const [showEn, setShowEn] = useState(false);
-  const [openWord, setOpenWord] = useState<string | null>(null);
-  const word = story.vocab.find((v) => v.id === openWord) ?? null;
-
+  if (phase === "home") return null; // only reachable without `intro`, which starts on "read"
+  const kind = phase;
+  const t = TESTS.find((x) => x.kind === kind)!;
   return (
-    <article>
-      <p className="eyebrow">
-        {heading} · Story {story.order}
-      </p>
-      <h1 className="ar title" dir="rtl" lang="ar">
-        {story.title.ar}
-      </h1>
-      {showEn && <p className="muted center">{story.title.en}</p>}
-
-      <div className="row between">
-        <button className="btn" onClick={() => setShowEn((s) => !s)} aria-pressed={showEn}>
-          {showEn ? "Hide translation" : "Show translation"}
-        </button>
-        <span className="muted small">Tap an underlined word</span>
-      </div>
-
-      <div className="story">
-        {story.paragraphs.map((p, i) => (
-          <div key={i} className="para">
-            <p className="ar story-text" dir="rtl" lang="ar">
-              {parseMarkup(p.ar).map((seg, j) =>
-                seg.type === "text" ? (
-                  <span key={j}>{seg.text}</span>
-                ) : (
-                  <button key={j} className="vw" onClick={() => setOpenWord(seg.id)}>
-                    {seg.text}
-                  </button>
-                ),
-              )}
-            </p>
-            {showEn && <p className="translation">{p.en}</p>}
-          </div>
-        ))}
-      </div>
-
-      <button className="btn primary wide" onClick={onQuiz}>
-        Take the quiz
-      </button>
-
-      {word && (
-        <div className="sheet-backdrop" onClick={() => setOpenWord(null)}>
-          <div className="sheet" role="dialog" aria-label="Word meaning" onClick={(e) => e.stopPropagation()}>
-            <p className="ar big center" dir="rtl" lang="ar">
-              {word.ar}
-            </p>
-            <p className="center sheet-en">{word.en}</p>
-            <p className="ar" dir="rtl" lang="ar">
-              {word.exampleAr}
-            </p>
-            <p className="muted">{word.exampleEn}</p>
-            <button className="btn wide" onClick={() => setOpenWord(null)} autoFocus>
-              Close
-            </button>
-          </div>
-        </div>
-      )}
-    </article>
+    <QuizShell
+      key={kind}
+      title={t.title}
+      items={items[kind]}
+      state={shells[kind]}
+      onState={(u) => setShells((s) => ({ ...s, [kind]: u(s[kind]) }))}
+      onFinish={(r) => recordQuizResult(story.id, kind, { score: r.score, total: r.graded, skipped: r.skipped })}
+      onExit={() => setPhase("practice")}
+      resultNote={
+        kind === "pron" ? (
+          <p className="muted small">These are text matches from your browser’s speech-to-text, not pronunciation scores.</p>
+        ) : undefined
+      }
+    />
   );
 }

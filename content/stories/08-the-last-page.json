@@ -2,48 +2,133 @@
   "id": "the-last-page",
   "order": 8,
   "theme": "mystery",
-  "title": { "ar": "الصَّفْحَة الأَخِيرَة", "en": "The Last Page" },
+  "visual": { "palette": "midnight-silver" },
+  "title": {
+    "ar": "الصَّفْحَة الأَخِيرَة",
+    "en": "The Last Page"
+  },
   "paragraphs": [
     {
       "ar": "فِي مَكْتَبَة المَدِينَة، لَا أَحَد يَعْرِف مَنْ [[tore|مَزَّقَ]] [[page|الصَّفْحَة]] الأَخِيرَة مِنْ كِتَاب «الرَّحَّالَة وَالنَّجْمَة». كَانَ الكِتَاب جَمِيلًا، وَنِصْف المَدِينَة يُرِيد قِرَاءَتَه.",
-      "en": "In the city library, no one knows who tore out the last page of the book \"The Traveler and the Star.\" The book was beautiful, and half the city wanted to read it."
+      "en": "In the city library, no one knows who tore out the last page of the book \"The Traveler and the Star.\" The book was beautiful, and half the city wanted to read it.",
+      "gloss": ["~", "~", "~", "no", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["In the city library, no one knows who tore out the last page of the book \"The Traveler and the Star.\"", "The book was beautiful, and half the city wanted to read it."]
     },
     {
       "ar": "كَانَتْ أَمِينَة المَكْتَبَة، السَّيِّدَة سَلْمَى، غَاضِبَة، وَكَانَتِ المَكْتَبَة هَادِئَة جِدًّا. قَالَتْ: «سَأَعْرِف الفَاعِل!» وَوَضَعَتْ دَفْتَرًا عِنْد البَاب، لِيَكْتُب الزُّوَّار أَسْمَاءَهُم.",
-      "en": "The librarian, Mrs. Salma, was angry, and the library was very quiet. She said: \"I will find out who did it!\" And she put a notebook at the door, so visitors could write their names."
+      "en": "The librarian, Mrs. Salma, was angry, and the library was very quiet. She said: \"I will find out who did it!\" And she put a notebook at the door, so visitors could write their names.",
+      "gloss": ["~", "~", "~", "Mrs.", "~", "~", "~", "~", "~", "~", "said", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["The librarian, Mrs. Salma, was angry, and the library was very quiet.", "She said: \"I will find out who did it!\"", "And she put a notebook at the door, so visitors could write their names."]
     },
     {
       "ar": "فِي الأُسْبُوع التَّالِي، قَرَأَتْ سَلْمَى الأَسْمَاء: ثَلَاثَة طُلَّاب، وَجَدّ، وَوَلَد اسْمُهُ بِلَال. فِي ذَلِكَ اليَوْم، جَاءَ بِلَال وَهُوَ يَنْظُر إِلَى الأَرْض، وَقَالَ بِصَوْت صَغِير: «هَلْ عِنْدَكُمْ [[copy|نُسْخَة]] ثَانِيَة مِنْ هَذَا الكِتَاب؟»",
-      "en": "The following week, Salma read the names: three students, a grandfather, and a boy named Bilal. That day, Bilal came, looking at the floor, and said in a small voice: \"Do you have a second copy of this book?\""
+      "en": "The following week, Salma read the names: three students, a grandfather, and a boy named Bilal. That day, Bilal came, looking at the floor, and said in a small voice: \"Do you have a second copy of this book?\"",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "named", "~", "on", "~", "~", "~", "~", "~", "~", "~", "the floor", "~", "~", "~", "do", "~", "~", "~", "of", "this", "book"],
+      "sentencesEn": ["The following week, Salma read the names: three students, a grandfather, and a boy named Bilal.", "That day, Bilal came, looking at the floor, and said in a small voice: \"Do you have a second copy of this book?\""]
     },
     {
       "ar": "نَظَرَتْ إِلَيْهِ سَلْمَى طَوِيلًا. [[confess|اِعْتَرَفَ]] الوَلَد: «أَنَا مَزَّقْتُ الصَّفْحَة. أَحْبَبْتُ [[ending|النِّهَايَة]] كَثِيرًا، وَأَرَدْتُ أَنْ أَقْرَأَهَا كُلّ يَوْم.» لَمْ تَغْضَب سَلْمَى. طَبَعَتِ الصَّفْحَة مِنْ جَدِيد وَأَعْطَتْهُ الكِتَاب وَقَالَتْ: «هَذِه النُّسْخَة الآن لَك.»",
-      "en": "Salma looked at him for a long time. The boy confessed: \"I tore out the page. I loved the ending so much, and I wanted to read it every day.\" Salma was not angry. She printed the page again, gave him the book and said: \"This copy is yours now.\""
+      "en": "Salma looked at him for a long time. The boy confessed: \"I tore out the page. I loved the ending so much, and I wanted to read it every day.\" Salma was not angry. She printed the page again, gave him the book and said: \"This copy is yours now.\"",
+      "gloss": ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "day", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+      "sentencesEn": ["Salma looked at him for a long time.", "The boy confessed: \"I tore out the page.", "I loved the ending so much, and I wanted to read it every day.\"", "Salma was not angry.", "She printed the page again, gave him the book and said: \"This copy is yours now.\""]
     }
   ],
   "vocab": [
-    { "id": "tore", "ar": "مَزَّقَ", "en": "tore", "exampleAr": "مَزَّقَ الوَلَد الوَرَقَة.", "exampleEn": "The boy tore the paper." },
-    { "id": "page", "ar": "صَفْحَة", "en": "page", "exampleAr": "اِقْرَأْ هَذِه الصَّفْحَة.", "exampleEn": "Read this page." },
-    { "id": "copy", "ar": "نُسْخَة", "en": "copy", "exampleAr": "أُرِيد نُسْخَة مِنَ المَلَفّ.", "exampleEn": "I want a copy of the file." },
-    { "id": "confess", "ar": "اِعْتَرَفَ", "en": "confessed", "exampleAr": "اِعْتَرَفَ بِخَطَئِه.", "exampleEn": "He confessed his mistake." },
-    { "id": "ending", "ar": "نِهَايَة", "en": "ending", "exampleAr": "نِهَايَة القِصَّة جَمِيلَة.", "exampleEn": "The ending of the story is beautiful." }
+    {
+      "id": "tore",
+      "ar": "مَزَّقَ",
+      "en": "tore",
+      "exampleAr": "مَزَّقَ الوَلَد الوَرَقَة.",
+      "exampleEn": "The boy tore the paper."
+    },
+    {
+      "id": "page",
+      "ar": "صَفْحَة",
+      "en": "page",
+      "exampleAr": "اِقْرَأْ هَذِه الصَّفْحَة.",
+      "exampleEn": "Read this page."
+    },
+    {
+      "id": "copy",
+      "ar": "نُسْخَة",
+      "en": "copy",
+      "exampleAr": "أُرِيد نُسْخَة مِنَ المَلَفّ.",
+      "exampleEn": "I want a copy of the file."
+    },
+    {
+      "id": "confess",
+      "ar": "اِعْتَرَفَ",
+      "en": "confessed",
+      "exampleAr": "اِعْتَرَفَ بِخَطَئِه.",
+      "exampleEn": "He confessed his mistake."
+    },
+    {
+      "id": "ending",
+      "ar": "نِهَايَة",
+      "en": "ending",
+      "exampleAr": "نِهَايَة القِصَّة جَمِيلَة.",
+      "exampleEn": "The ending of the story is beautiful."
+    }
+  ],
+  "vocabQuiz": [
+    {
+      "id": "q-tore",
+      "vocabId": "tore",
+      "type": "meaning",
+      "correct": "tore out",
+      "distractors": ["folded", "painted", "copied"]
+    },
+    {
+      "id": "q-confess",
+      "vocabId": "confess",
+      "type": "meaning",
+      "correct": "confessed",
+      "distractors": ["complained", "apologized", "escaped"]
+    },
+    {
+      "id": "q-page",
+      "vocabId": "page",
+      "type": "meaning",
+      "correct": "page",
+      "distractors": ["cover", "chapter", "line"]
+    },
+    {
+      "id": "q-copy",
+      "vocabId": "copy",
+      "type": "usage",
+      "distractors": ["I want a folder for the file.", "I want a password for the file.", "I want a picture of the file."]
+    },
+    {
+      "id": "q-ending",
+      "vocabId": "ending",
+      "type": "usage",
+      "distractors": ["The title of the story is beautiful.", "The writer of the story is beautiful.", "The beginning of the story is beautiful."]
+    }
   ],
   "comprehension": [
     {
       "id": "who-tore",
       "promptAr": "مَنْ مَزَّقَ الصَّفْحَة؟",
       "promptEn": "Who tore the page?",
-      "options": ["بِلَال", "سَلْمَى", "جَدّ كَبِير"],
-      "answerIndex": 0,
+      "correct": "بِلَال، الوَلَد الصَّغِير",
+      "distractors": ["جَدّ الوَلَد", "طَالِب مِنَ الجَامِعَة", "أَمِينَة المَكْتَبَة"],
       "evidence": "أَنَا مَزَّقْتُ الصَّفْحَة"
     },
     {
       "id": "why-tore",
       "promptAr": "لِمَاذَا مَزَّقَ بِلَال الصَّفْحَة؟",
       "promptEn": "Why did Bilal tear the page?",
-      "options": ["لِأَنَّهُ أَحَبَّ النِّهَايَة", "لِأَنَّهُ كَانَ غَاضِبًا", "لِأَنَّهُ لَمْ يَفْهَم الكِتَاب"],
-      "answerIndex": 0,
+      "correct": "لِأَنَّهُ أَحَبَّ النِّهَايَة كَثِيرًا",
+      "distractors": ["لِأَنَّهُ لَمْ يَفْهَم النِّهَايَة", "لِأَنَّهُ كَانَ غَاضِبًا مِنَ المَكْتَبَة", "لِأَنَّ الصَّفْحَة كَانَتْ مُتَّسِخَة"],
       "evidence": "أَحْبَبْتُ النِّهَايَة كَثِيرًا"
+    },
+    {
+      "id": "what-salma-did",
+      "promptAr": "مَاذَا فَعَلَتْ سَلْمَى فِي النِّهَايَة؟",
+      "promptEn": "What did Salma do in the end?",
+      "correct": "طَبَعَتِ الصَّفْحَة وَأَعْطَتْهُ الكِتَاب",
+      "distractors": ["أَخْرَجَتْهُ مِنَ المَكْتَبَة", "اتَّصَلَتْ بِجَدِّه", "طَلَبَتْ مِنْهُ ثَمَن الكِتَاب"],
+      "evidence": "طَبَعَتِ الصَّفْحَة مِنْ جَدِيد"
     }
   ],
   "exercises": {
