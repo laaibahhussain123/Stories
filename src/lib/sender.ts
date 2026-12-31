@@ -11,7 +11,7 @@ export function makeSender(): Sender {
       await sendNotification(
         { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
         JSON.stringify(payload),
-        { TTL: ttlSeconds, urgency: "normal", topic },
+        { TTL: ttlSeconds, urgency: "high", topic },
       );
       return { outcome: "sent" };
     } catch (e) {

@@ -294,8 +294,18 @@ export class RecordingSession {
       this.restartTimer = this.d.setTimeout(() => this.startRecognition(), 250);
     };
     this.recog = rec;
+    // On many Android phones two separate microphone captures starve each other: the recording works and the
+    // recogniser hears nothing. Handing it the recording's own track (Chrome 139+) makes them share one capture.
+    // Browsers that don't know the argument ignore it, and a browser that rejects it gets the plain call.
+    const track = this.stream?.getTracks().find((t) => (t as { kind?: string }).kind === "audio");
     try {
-      rec.start();
+      if (track) {
+        try {
+          rec.start(track);
+        } catch {
+          rec.start();
+        }
+      } else rec.start();
     } catch {
       this.recog = null;
       this.set({ recognition: "failed" });

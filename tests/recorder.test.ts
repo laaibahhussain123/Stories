@@ -12,6 +12,7 @@ function setup(opts: { withRecognition?: boolean; denyMic?: boolean } = {}) {
   const stream: StreamLike = {
     getTracks: () => [
       {
+        kind: "audio",
         stop: () => trackStops.push(1),
         addEventListener: (_t: "ended", cb: () => void) => trackEnded.push(cb),
       },
@@ -52,7 +53,9 @@ function setup(opts: { withRecognition?: boolean; denyMic?: boolean } = {}) {
     constructor() {
       recogs.push(this);
     }
-    start() {
+    startArgs: unknown[] = [];
+    start(...args: unknown[]) {
+      this.startArgs = args;
       this.started = true;
       this.onstart?.();
     }
@@ -104,6 +107,13 @@ function setup(opts: { withRecognition?: boolean; denyMic?: boolean } = {}) {
 }
 
 describe("RecordingSession", () => {
+  it("hands the recording's own microphone track to the recogniser, so they share one capture", async () => {
+    const t = setup();
+    await t.session.start();
+    expect(t.recogs[0].startArgs).toHaveLength(1);
+    expect((t.recogs[0].startArgs[0] as { kind: string }).kind).toBe("audio");
+  });
+
   it("one session runs from Start until Stop, with an elapsed timer and a playable result", async () => {
     const t = setup();
     await t.session.start();

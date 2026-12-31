@@ -14,7 +14,8 @@ export type RecognitionLike = {
   interimResults: boolean;
   continuous: boolean;
   maxAlternatives: number;
-  start(): void;
+  /** Chrome 139+ accepts the microphone track to listen to, so recording and recognition share one capture. */
+  start(track?: unknown): void;
   stop(): void;
   abort(): void;
   onstart: (() => void) | null;
